@@ -1,0 +1,2035 @@
+
+-------------------------------------------------------------------------------------
+Execute command: python3 train_miss.py --dataset_mode=multimodal --model=mmin --log_dir=./logs --checkpoints_dir=./checkpoints --gpu_ids=0 --A_type=covarep --input_dim_a=5 --norm_method=trn --embd_size_a=128 --embd_method_a=maxpool --V_type=facet --input_dim_v=20 --embd_size_v=128  --embd_method_v=maxpool --L_type=bert --input_dim_l=768 --embd_size_l=256 --pretrained_path='checkpoints/mosi_utt_fusion_AVL_run4' --ce_weight=1.0 --mse_weight=4.0 --cycle_weight=3.0 --recon_weight=3.0 --output_dim=1 --cls_layers=128,128 --dropout_rate=0.5 --AE_layers=256,128,64 --n_blocks=5 --corpus=MOSI --output_dim=1 --cls_layers=128,128 --dropout_rate=0.5 --niter=30 --niter_decay=30 --verbose --print_freq=10 --in_mem --batch_size=16 --lr=2e-6 --run_idx=9 --weight_decay=1e-5 --name=mmin_gcnet --suffix=run{run_idx} --has_test --hidden=128 --graph_hidden=128 --time_attn --use_conversation_loader --base_model=LSTM --cvNo=1
+-------------------------------------------------------------------------------------
+
+The number of training samples = 4
+Expr Name: mmin_gcnet_run9
+----------------- Options ---------------
+                AE_layers: 256,128,64                    	[default: 128,64,32]
+                   A_type: covarep                       	[default: None]
+                   L_type: bert                          	[default: None]
+                   V_type: facet                         	[default: None]
+               base_model: LSTM                          
+               batch_size: 16                            	[default: 128]
+                    beta1: 0.5                           
+                       bn: False                         
+                ce_weight: 1.0                           
+          checkpoints_dir: ./checkpoints                 
+               cls_layers: 128,128                       
+           continue_train: False                         
+              corpus_name: MOSI                          	[default: IEMOCAP]
+           cuda_benchmark: False                         
+                     cvNo: 1                             	[default: None]
+             cycle_weight: 3.0                           	[default: 1.0]
+             dataset_mode: multimodal                    
+             dropout_rate: 0.5                           	[default: 0.3]
+            embd_method_a: maxpool                       
+            embd_method_v: maxpool                       
+              embd_size_a: 128                           
+              embd_size_l: 256                           	[default: 128]
+              embd_size_v: 128                           
+                    epoch: latest                        
+              epoch_count: 1                             
+                  gpu_ids: 0                             
+             graph_hidden: 128                           
+                 has_test: True                          	[default: False]
+                   hidden: 128                           
+                   in_mem: True                          	[default: False]
+                init_gain: 0.012                         
+                init_type: kaiming                       
+              input_dim_a: 5                             	[default: 130]
+              input_dim_l: 768                           	[default: 1024]
+              input_dim_v: 20                            	[default: 384]
+                  isTrain: True                          	[default: None]
+                  log_dir: ./logs                        
+                       lr: 2e-06                         	[default: 0.0002]
+           lr_decay_iters: 50                            
+                lr_policy: linear                        
+         max_dataset_size: inf                           
+                    model: mmin                          
+               mse_weight: 4.0                           	[default: 1.0]
+                 n_blocks: 5                             	[default: 3]
+               n_speakers: 1                             
+                     name: mmin_gcnet_run9               	[default: None]
+                    niter: 30                            	[default: 20]
+              niter_decay: 30                            	[default: 80]
+                  no_cuda: False                         
+                     norm: instance                      
+              norm_method: trn                           	[default: None]
+              num_threads: 0                             
+               output_dim: 1                             	[default: None]
+                    phase: train                         
+          pretrained_path: checkpoints/mosi_utt_fusion_AVL_run4	[default: None]
+               print_freq: 10                            	[default: 100]
+             recon_weight: 3.0                           	[default: 1.0]
+                  run_idx: 9                             	[default: 1]
+          save_epoch_freq: 1                             
+           serial_batches: False                         
+             share_weight: False                         
+                   suffix: run{run_idx}                  	[default: ]
+                time_attn: True                          	[default: False]
+  use_conversation_loader: True                          	[default: False]
+                  verbose: True                          	[default: False]
+             weight_decay: 1e-05                         	[default: 0.0]
+                  windowf: 6                             
+                  windowp: 6                             
+----------------- End -------------------
+==> SUCCESS: Directly creating CONVERSATION Dataloader in train_miss.py.
+==> Conversation Dataloader init: [trn] Loaded 52 conversations.
+==> Conversation Dataloader init: [val] Loaded 10 conversations.
+==> Conversation Dataloader init: [tst] Loaded 31 conversations.
+Init parameter from checkpoints/mosi_utt_fusion_AVL_run4
+loading the model from checkpoints/mosi_utt_fusion_AVL_run4/1/14_net_C.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run4/1/14_net_A.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run4/1/14_net_L.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run4/1/14_net_V.pth
+model [MMINModel] was created
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+---------- Networks initialized -------------
+DataParallel(
+  (module): LSTMEncoder(
+    (rnn): LSTM(5, 128, batch_first=True)
+  )
+)
+[Network A] Total number of parameters : 0.069 M
+DataParallel(
+  (module): LSTMEncoder(
+    (rnn): LSTM(20, 128, batch_first=True)
+  )
+)
+[Network V] Total number of parameters : 0.077 M
+DataParallel(
+  (module): TextCNN(
+    (conv1): Conv2d(1, 128, kernel_size=(3, 768), stride=(1, 1))
+    (conv2): Conv2d(1, 128, kernel_size=(4, 768), stride=(1, 1))
+    (conv3): Conv2d(1, 128, kernel_size=(5, 768), stride=(1, 1))
+    (dropout): Dropout(p=0.5, inplace=False)
+    (embd): Linear(in_features=384, out_features=256, bias=True)
+  )
+)
+[Network L] Total number of parameters : 1.279 M
+DataParallel(
+  (module): Linear(in_features=704, out_features=1, bias=True)
+)
+[Network C] Total number of parameters : 0.001 M
+/hdata/chae/MMIN-GCNet/models/base_model.py:213: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(load_path, map_location=self.device)
+Epoch 1, Iter 0: Data Load Time: 0.0190s, Model Process Time: 0.5896s
+Epoch 1, Iter 1: Data Load Time: 0.0310s, Model Process Time: 0.2788s
+Epoch 1, Iter 2: Data Load Time: 0.0294s, Model Process Time: 0.2094s
+Epoch 1, Iter 3: Data Load Time: 0.0103s, Model Process Time: 0.0746s
+Epoch 1 finished in 1.2427 seconds.
+saving the model at the end of epoch 1, iters 4
+End of training epoch 1 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+DataParallel(
+  (module): ResidualAE(
+    (transition): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=512, out_features=512, bias=True)
+    )
+    (encoder_0): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_0): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_1): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_1): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_2): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_2): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_3): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_3): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_4): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_4): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+  )
+)
+[Network AE] Total number of parameters : 2.252 M
+DataParallel(
+  (module): ResidualAE(
+    (transition): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=512, out_features=512, bias=True)
+    )
+    (encoder_0): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_0): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_1): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_1): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_2): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_2): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_3): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_3): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+    (encoder_4): Sequential(
+      (0): Linear(in_features=512, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_4): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=512, bias=True)
+    )
+  )
+)
+[Network AE_cycle] Total number of parameters : 2.252 M
+DataParallel(
+  (module): GraphModel(
+    (lstm): LSTM(512, 128, num_layers=2, dropout=0.5, bidirectional=True)
+    (gru): GRU(512, 128, num_layers=2, dropout=0.5, bidirectional=True)
+    (graph_net_temporal): GraphNetwork(
+      (conv1): RGCNConv(256, 128, num_relations=3)
+      (conv2): GraphConv(128, 128)
+      (grufusion): LSTM(384, 384, num_layers=2, dropout=0.5, bidirectional=True)
+      (matchatt): MatchingAttention(
+        (transform): Linear(in_features=768, out_features=768, bias=True)
+      )
+      (linear): Linear(in_features=768, out_features=384, bias=True)
+    )
+    (graph_net_speaker): GraphNetwork(
+      (conv1): RGCNConv(256, 128, num_relations=1)
+      (conv2): GraphConv(128, 128)
+      (grufusion): LSTM(384, 384, num_layers=2, dropout=0.5, bidirectional=True)
+      (matchatt): MatchingAttention(
+        (transform): Linear(in_features=768, out_features=768, bias=True)
+      )
+      (linear): Linear(in_features=768, out_features=384, bias=True)
+    )
+    (smax_fc): Linear(in_features=384, out_features=1, bias=True)
+    (linear_rec): Linear(in_features=384, out_features=512, bias=True)
+  )
+)
+[Network gcnet] Total number of parameters : 15.895 M
+-----------------------------------------------
+[ Init ] Load parameters from pretrained encoder network
+    [Backward] Loss Calc: 0.0792s, Backward Prop: 0.1017s
+  [Model Opt] forward: 0.3636s, zero_grad: 0.0001s, backward: 0.1809s, step: 0.0391s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0540s
+  [Model Opt] forward: 0.1103s, zero_grad: 0.0003s, backward: 0.1556s, step: 0.0021s
+    [Backward] Loss Calc: 0.0764s, Backward Prop: 0.0410s
+  [Model Opt] forward: 0.0824s, zero_grad: 0.0002s, backward: 0.1174s, step: 0.0021s
+    [Backward] Loss Calc: 0.0167s, Backward Prop: 0.0257s
+  [Model Opt] forward: 0.0283s, zero_grad: 0.0003s, backward: 0.0424s, step: 0.0024s
+MetricsTop Evaluation: /hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 1 / 60 acc 0.3922 uar 0.4354 f1 0.3583 (Eval Time: 87.0801 s)
+
+[[ 97333  50143]
+ [173929  46437]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 1 acc 0.4575 uar 0.4289 f1 0.4372 (Eval Time: 758.2129 s)
+Epoch 2, Iter 0: Data Load Time: 0.0258s, Model Process Time: 0.2624s
+Epoch 2, Iter 1: Data Load Time: 0.0252s, Model Process Time: 0.1773s
+Epoch 2, Iter 2: Data Load Time: 0.0292s, Model Process Time: 0.2725s
+Epoch 2, Iter 3: Data Load Time: 0.0129s, Model Process Time: 0.1065s
+Epoch 2 finished in 0.9123 seconds.
+saving the model at the end of epoch 2, iters 8
+End of training epoch 2 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 2 / 60 acc 0.3955 uar 0.4349 f1 0.3684 (Eval Time: 87.3873 s)
+
+[[ 94127  53349]
+ [169328  51038]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 2 acc 0.4564 uar 0.4308 f1 0.4403 (Eval Time: 765.6588 s)
+Epoch 3, Iter 0: Data Load Time: 0.0251s, Model Process Time: 0.3742s
+Cur epoch 3 loss regression:8.0410 mse:2343.5889 cycle:5070998.0000 gcnet_recon:113.5985
+Epoch 3, Iter 1: Data Load Time: 0.0265s, Model Process Time: 0.1536s
+Epoch 3, Iter 2: Data Load Time: 0.0277s, Model Process Time: 0.2493s
+Epoch 3, Iter 3: Data Load Time: 0.0127s, Model Process Time: 0.0785s
+Epoch 3 finished in 0.9565 seconds.
+saving the model at the end of epoch 3, iters 12
+End of training epoch 3 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 3 / 60 acc 0.3949 uar 0.4317 f1 0.3715 (Eval Time: 87.4259 s)
+
+[[ 91609  55867]
+ [166994  53372]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 3 acc 0.4549 uar 0.4313 f1 0.4414 (Eval Time: 756.9980 s)
+Epoch 4, Iter 0: Data Load Time: 0.0229s, Model Process Time: 0.3124s
+Epoch 4, Iter 1: Data Load Time: 0.0321s, Model Process Time: 0.2770s
+Epoch 4, Iter 2: Data Load Time: 0.0270s, Model Process Time: 0.1869s
+Epoch 4, Iter 3: Data Load Time: 0.0092s, Model Process Time: 0.0753s
+Epoch 4 finished in 0.9433 seconds.
+saving the model at the end of epoch 4, iters 16
+End of training epoch 4 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 4 / 60 acc 0.3922 uar 0.4292 f1 0.3701 (Eval Time: 87.4899 s)
+
+[[ 90230  57246]
+ [166045  54321]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 4 acc 0.4514 uar 0.4295 f1 0.4404 (Eval Time: 759.6586 s)
+Epoch 5, Iter 0: Data Load Time: 0.0189s, Model Process Time: 0.1731s
+Epoch 5, Iter 1: Data Load Time: 0.0257s, Model Process Time: 0.2779s
+Epoch 5, Iter 2: Data Load Time: 0.0344s, Model Process Time: 0.2827s
+Cur epoch 5 loss regression:7.2896 mse:882.6039 cycle:1648282.0000 gcnet_recon:10.2084
+Epoch 5, Iter 3: Data Load Time: 0.0142s, Model Process Time: 0.0761s
+Epoch 5 finished in 0.9062 seconds.
+saving the model at the end of epoch 5, iters 20
+End of training epoch 5 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 5 / 60 acc 0.3922 uar 0.4269 f1 0.3737 (Eval Time: 88.1491 s)
+
+[[ 87711  59765]
+ [163296  57070]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 5 acc 0.4512 uar 0.4319 f1 0.4428 (Eval Time: 751.7244 s)
+Epoch 6, Iter 0: Data Load Time: 0.0190s, Model Process Time: 0.1905s
+Epoch 6, Iter 1: Data Load Time: 0.0311s, Model Process Time: 0.3611s
+Epoch 6, Iter 2: Data Load Time: 0.0334s, Model Process Time: 0.2519s
+Epoch 6, Iter 3: Data Load Time: 0.0116s, Model Process Time: 0.0742s
+Epoch 6 finished in 0.9733 seconds.
+saving the model at the end of epoch 6, iters 24
+End of training epoch 6 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 6 / 60 acc 0.3955 uar 0.4300 f1 0.3785 (Eval Time: 86.3130 s)
+
+[[ 87249  60227]
+ [161233  59133]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 6 acc 0.4501 uar 0.4330 f1 0.4441 (Eval Time: 760.9302 s)
+Epoch 7, Iter 0: Data Load Time: 0.0217s, Model Process Time: 0.2171s
+Epoch 7, Iter 1: Data Load Time: 0.0298s, Model Process Time: 0.3607s
+Epoch 7, Iter 2: Data Load Time: 0.0294s, Model Process Time: 0.1912s
+Epoch 7, Iter 3: Data Load Time: 0.0099s, Model Process Time: 0.0779s
+Epoch 7 finished in 0.9383 seconds.
+saving the model at the end of epoch 7, iters 28
+End of training epoch 7 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 7 / 60 acc 0.3942 uar 0.4277 f1 0.3789 (Eval Time: 87.0767 s)
+
+[[ 85648  61828]
+ [159854  60512]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 7 acc 0.4506 uar 0.4350 f1 0.4461 (Eval Time: 761.9581 s)
+Epoch 8, Iter 0: Data Load Time: 0.0272s, Model Process Time: 0.3767s
+Cur epoch 8 loss regression:5.0522 mse:541.2389 cycle:654022.9375 gcnet_recon:49.8646
+Epoch 8, Iter 1: Data Load Time: 0.0314s, Model Process Time: 0.2482s
+Epoch 8, Iter 2: Data Load Time: 0.0276s, Model Process Time: 0.1880s
+Epoch 8, Iter 3: Data Load Time: 0.0090s, Model Process Time: 0.0728s
+Epoch 8 finished in 0.9932 seconds.
+saving the model at the end of epoch 8, iters 32
+End of training epoch 8 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 8 / 60 acc 0.3975 uar 0.4304 f1 0.3833 (Eval Time: 87.9010 s)
+
+[[ 85427  62049]
+ [158328  62038]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 8 acc 0.4501 uar 0.4371 f1 0.4471 (Eval Time: 754.5923 s)
+Epoch 9, Iter 0: Data Load Time: 0.0234s, Model Process Time: 0.2601s
+Epoch 9, Iter 1: Data Load Time: 0.0275s, Model Process Time: 0.2641s
+Epoch 9, Iter 2: Data Load Time: 0.0290s, Model Process Time: 0.2719s
+Epoch 9, Iter 3: Data Load Time: 0.0131s, Model Process Time: 0.1045s
+Epoch 9 finished in 0.9942 seconds.
+saving the model at the end of epoch 9, iters 36
+End of training epoch 9 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 9 / 60 acc 0.4008 uar 0.4309 f1 0.3894 (Eval Time: 86.6899 s)
+
+[[ 83598  63878]
+ [155354  65012]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 9 acc 0.4512 uar 0.4400 f1 0.4497 (Eval Time: 738.0032 s)
+Epoch 10, Iter 0: Data Load Time: 0.0228s, Model Process Time: 0.3188s
+Epoch 10, Iter 1: Data Load Time: 0.0305s, Model Process Time: 0.2749s
+Epoch 10, Iter 2: Data Load Time: 0.0264s, Model Process Time: 0.1869s
+Cur epoch 10 loss regression:6.9752 mse:1597.0284 cycle:1484359.0000 gcnet_recon:52.0337
+Epoch 10, Iter 3: Data Load Time: 0.0090s, Model Process Time: 0.0713s
+Epoch 10 finished in 0.9445 seconds.
+saving the model at the end of epoch 10, iters 40
+End of training epoch 10 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 10 / 60 acc 0.4008 uar 0.4302 f1 0.3906 (Eval Time: 84.2390 s)
+
+[[ 82452  65024]
+ [153979  66387]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 10 acc 0.4493 uar 0.4399 f1 0.4490 (Eval Time: 740.4047 s)
+Epoch 11, Iter 0: Data Load Time: 0.0194s, Model Process Time: 0.2121s
+{'Acc_2': 0.4045, 'F1_score': 0.3696, 'Acc_7': 0.607, 'MAE': 0.9319}
+MetricsTop Evaluation: {'Acc_2': 0.3922, 'F1_score': 0.3583, 'Acc_7': 0.1726, 'MAE': 1.872}
+MetricsTop Evaluation: {'Acc_2': 0.4575, 'F1_score': 0.4372, 'Acc_7': 0.144, 'MAE': 1.7918}
+    [Backward] Loss Calc: 0.0984s, Backward Prop: 0.0494s
+  [Model Opt] forward: 0.1023s, zero_grad: 0.0003s, backward: 0.1478s, step: 0.0026s
+    [Backward] Loss Calc: 0.0653s, Backward Prop: 0.0349s
+  [Model Opt] forward: 0.0686s, zero_grad: 0.0003s, backward: 0.1003s, step: 0.0026s
+    [Backward] Loss Calc: 0.1012s, Backward Prop: 0.0526s
+  [Model Opt] forward: 0.1053s, zero_grad: 0.0002s, backward: 0.1538s, step: 0.0028s
+    [Backward] Loss Calc: 0.0260s, Backward Prop: 0.0348s
+  [Model Opt] forward: 0.0395s, zero_grad: 0.0003s, backward: 0.0609s, step: 0.0036s
+MetricsTop Evaluation: {'Acc_2': 0.4314, 'F1_score': 0.4047, 'Acc_7': 0.6031, 'MAE': 0.9464}
+MetricsTop Evaluation: {'Acc_2': 0.3955, 'F1_score': 0.3684, 'Acc_7': 0.1726, 'MAE': 1.851}
+MetricsTop Evaluation: {'Acc_2': 0.4564, 'F1_score': 0.4403, 'Acc_7': 0.1477, 'MAE': 1.7905}
+    [Backward] Loss Calc: 0.1075s, Backward Prop: 0.0546s
+  [Model Opt] forward: 0.1985s, zero_grad: 0.0004s, backward: 0.1621s, step: 0.0027s
+    [Backward] Loss Calc: 0.0511s, Backward Prop: 0.0342s
+  [Model Opt] forward: 0.0602s, zero_grad: 0.0003s, backward: 0.0853s, step: 0.0024s
+    [Backward] Loss Calc: 0.0927s, Backward Prop: 0.0476s
+  [Model Opt] forward: 0.0970s, zero_grad: 0.0003s, backward: 0.1403s, step: 0.0026s
+    [Backward] Loss Calc: 0.0169s, Backward Prop: 0.0265s
+  [Model Opt] forward: 0.0311s, zero_grad: 0.0003s, backward: 0.0434s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4127, 'F1_score': 0.3871, 'Acc_7': 0.5846, 'MAE': 0.9848}
+MetricsTop Evaluation: {'Acc_2': 0.3949, 'F1_score': 0.3715, 'Acc_7': 0.1701, 'MAE': 1.8353}
+MetricsTop Evaluation: {'Acc_2': 0.4549, 'F1_score': 0.4414, 'Acc_7': 0.1492, 'MAE': 1.7897}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0417s
+  [Model Opt] forward: 0.1796s, zero_grad: 0.0003s, backward: 0.1223s, step: 0.0025s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1090s, zero_grad: 0.0003s, backward: 0.1546s, step: 0.0027s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0392s
+  [Model Opt] forward: 0.0712s, zero_grad: 0.0003s, backward: 0.1063s, step: 0.0025s
+    [Backward] Loss Calc: 0.0167s, Backward Prop: 0.0278s
+  [Model Opt] forward: 0.0263s, zero_grad: 0.0003s, backward: 0.0445s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3647, 'F1_score': 0.3472, 'Acc_7': 0.5869, 'MAE': 1.0028}
+MetricsTop Evaluation: {'Acc_2': 0.3922, 'F1_score': 0.3701, 'Acc_7': 0.1714, 'MAE': 1.8227}
+MetricsTop Evaluation: {'Acc_2': 0.4514, 'F1_score': 0.4404, 'Acc_7': 0.1498, 'MAE': 1.7888}
+    [Backward] Loss Calc: 0.0627s, Backward Prop: 0.0359s
+  [Model Opt] forward: 0.0663s, zero_grad: 0.0003s, backward: 0.0986s, step: 0.0026s
+    [Backward] Loss Calc: 0.0669s, Backward Prop: 0.0385s
+  [Model Opt] forward: 0.1624s, zero_grad: 0.0003s, backward: 0.1055s, step: 0.0035s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0526s
+  [Model Opt] forward: 0.1143s, zero_grad: 0.0003s, backward: 0.1542s, step: 0.0037s
+    [Backward] Loss Calc: 0.0171s, Backward Prop: 0.0260s
+  [Model Opt] forward: 0.0288s, zero_grad: 0.0003s, backward: 0.0431s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4062, 'F1_score': 0.3856, 'Acc_7': 0.5955, 'MAE': 0.9237}
+MetricsTop Evaluation: {'Acc_2': 0.3922, 'F1_score': 0.3737, 'Acc_7': 0.1751, 'MAE': 1.8068}
+MetricsTop Evaluation: {'Acc_2': 0.4512, 'F1_score': 0.4428, 'Acc_7': 0.1496, 'MAE': 1.7915}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0393s
+  [Model Opt] forward: 0.0714s, zero_grad: 0.0003s, backward: 0.1099s, step: 0.0026s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0528s
+  [Model Opt] forward: 0.1935s, zero_grad: 0.0003s, backward: 0.1544s, step: 0.0026s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0475s
+  [Model Opt] forward: 0.0991s, zero_grad: 0.0003s, backward: 0.1409s, step: 0.0026s
+    [Backward] Loss Calc: 0.0170s, Backward Prop: 0.0254s
+  [Model Opt] forward: 0.0277s, zero_grad: 0.0003s, backward: 0.0424s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3932, 'F1_score': 0.373, 'Acc_7': 0.5649, 'MAE': 0.9894}
+MetricsTop Evaluation: {'Acc_2': 0.3955, 'F1_score': 0.3785, 'Acc_7': 0.1795, 'MAE': 1.7969}
+MetricsTop Evaluation: {'Acc_2': 0.4501, 'F1_score': 0.4441, 'Acc_7': 0.1473, 'MAE': 1.7946}
+    [Backward] Loss Calc: 0.0804s, Backward Prop: 0.0413s
+  [Model Opt] forward: 0.0849s, zero_grad: 0.0003s, backward: 0.1218s, step: 0.0025s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1927s, zero_grad: 0.0003s, backward: 0.1546s, step: 0.0027s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0383s
+  [Model Opt] forward: 0.0767s, zero_grad: 0.0003s, backward: 0.1054s, step: 0.0025s
+    [Backward] Loss Calc: 0.0170s, Backward Prop: 0.0273s
+  [Model Opt] forward: 0.0295s, zero_grad: 0.0003s, backward: 0.0443s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3818, 'F1_score': 0.3714, 'Acc_7': 0.5307, 'MAE': 1.1174}
+MetricsTop Evaluation: {'Acc_2': 0.3942, 'F1_score': 0.3789, 'Acc_7': 0.1813, 'MAE': 1.7878}
+MetricsTop Evaluation: {'Acc_2': 0.4506, 'F1_score': 0.4461, 'Acc_7': 0.1442, 'MAE': 1.7983}
+    [Backward] Loss Calc: 0.1074s, Backward Prop: 0.0540s
+  [Model Opt] forward: 0.2017s, zero_grad: 0.0003s, backward: 0.1619s, step: 0.0022s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0478s
+  [Model Opt] forward: 0.0951s, zero_grad: 0.0003s, backward: 0.1412s, step: 0.0026s
+    [Backward] Loss Calc: 0.0669s, Backward Prop: 0.0383s
+  [Model Opt] forward: 0.0738s, zero_grad: 0.0003s, backward: 0.1052s, step: 0.0025s
+    [Backward] Loss Calc: 0.0168s, Backward Prop: 0.0254s
+  [Model Opt] forward: 0.0259s, zero_grad: 0.0003s, backward: 0.0422s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4078, 'F1_score': 0.3936, 'Acc_7': 0.5894, 'MAE': 0.9491}
+MetricsTop Evaluation: {'Acc_2': 0.3975, 'F1_score': 0.3833, 'Acc_7': 0.1851, 'MAE': 1.7793}
+MetricsTop Evaluation: {'Acc_2': 0.4501, 'F1_score': 0.4471, 'Acc_7': 0.1425, 'MAE': 1.8013}
+    [Backward] Loss Calc: 0.0987s, Backward Prop: 0.0487s
+  [Model Opt] forward: 0.0996s, zero_grad: 0.0003s, backward: 0.1478s, step: 0.0031s
+    [Backward] Loss Calc: 0.0658s, Backward Prop: 0.0354s
+  [Model Opt] forward: 0.1543s, zero_grad: 0.0003s, backward: 0.1013s, step: 0.0024s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.1045s, zero_grad: 0.0003s, backward: 0.1543s, step: 0.0025s
+    [Backward] Loss Calc: 0.0260s, Backward Prop: 0.0347s
+  [Model Opt] forward: 0.0387s, zero_grad: 0.0003s, backward: 0.0608s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4013, 'F1_score': 0.3938, 'Acc_7': 0.5952, 'MAE': 0.9553}
+MetricsTop Evaluation: {'Acc_2': 0.4008, 'F1_score': 0.3894, 'Acc_7': 0.1901, 'MAE': 1.7687}
+MetricsTop Evaluation: {'Acc_2': 0.4512, 'F1_score': 0.4497, 'Acc_7': 0.1433, 'MAE': 1.8057}
+    [Backward] Loss Calc: 0.0987s, Backward Prop: 0.0458s
+  [Model Opt] forward: 0.1625s, zero_grad: 0.0003s, backward: 0.1446s, step: 0.0021s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0501s
+  [Model Opt] forward: 0.1101s, zero_grad: 0.0003s, backward: 0.1518s, step: 0.0023s
+    [Backward] Loss Calc: 0.0669s, Backward Prop: 0.0363s
+  [Model Opt] forward: 0.0754s, zero_grad: 0.0002s, backward: 0.1032s, step: 0.0022s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0235s
+  [Model Opt] forward: 0.0272s, zero_grad: 0.0002s, backward: 0.0399s, step: 0.0019s
+MetricsTop Evaluation: {'Acc_2': 0.3932, 'F1_score': 0.373, 'Acc_7': 0.5782, 'MAE': 0.9349}
+MetricsTop Evaluation: {'Acc_2': 0.4008, 'F1_score': 0.3906, 'Acc_7': 0.1907, 'MAE': 1.7628}
+MetricsTop Evaluation: {'Acc_2': 0.4493, 'F1_score': 0.449, 'Acc_7': 0.1415, 'MAE': 1.8087}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0413s
+  [Model Opt] forward: 0.0803s, zero_grad: 0.0003s, backward: 0.1219s, step: 0.0026s
+    [Backward] Loss Calc: 0.1018s, Backward Prop: 0.0531s
+Epoch 11, Iter 1: Data Load Time: 0.0300s, Model Process Time: 0.3577s
+Epoch 11, Iter 2: Data Load Time: 0.0335s, Model Process Time: 0.2542s
+Epoch 11, Iter 3: Data Load Time: 0.0114s, Model Process Time: 0.0701s
+Epoch 11 finished in 0.9888 seconds.
+saving the model at the end of epoch 11, iters 44
+End of training epoch 11 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 11 / 60 acc 0.4015 uar 0.4292 f1 0.3933 (Eval Time: 88.1553 s)
+
+[[ 80623  66853]
+ [151695  68671]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 11 acc 0.4497 uar 0.4414 f1 0.4502 (Eval Time: 758.3646 s)
+Epoch 12, Iter 0: Data Load Time: 0.0220s, Model Process Time: 0.2008s
+Epoch 12, Iter 1: Data Load Time: 0.0301s, Model Process Time: 0.3536s
+Epoch 12, Iter 2: Data Load Time: 0.0308s, Model Process Time: 0.2476s
+Epoch 12, Iter 3: Data Load Time: 0.0126s, Model Process Time: 0.0767s
+Epoch 12 finished in 0.9748 seconds.
+saving the model at the end of epoch 12, iters 48
+End of training epoch 12 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 12 / 60 acc 0.3988 uar 0.4253 f1 0.3925 (Eval Time: 86.4179 s)
+
+[[ 78103  69373]
+ [149631  70735]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 12 acc 0.4497 uar 0.4425 f1 0.4510 (Eval Time: 760.3274 s)
+Epoch 13, Iter 0: Data Load Time: 0.0213s, Model Process Time: 0.2500s
+Cur epoch 13 loss regression:6.0247 mse:950.4909 cycle:736202.8750 gcnet_recon:22.4951
+Epoch 13, Iter 1: Data Load Time: 0.0294s, Model Process Time: 0.3000s
+Epoch 13, Iter 2: Data Load Time: 0.0311s, Model Process Time: 0.2732s
+Epoch 13, Iter 3: Data Load Time: 0.0133s, Model Process Time: 0.0858s
+Epoch 13 finished in 1.0142 seconds.
+saving the model at the end of epoch 13, iters 52
+End of training epoch 13 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 13 / 60 acc 0.4021 uar 0.4274 f1 0.3971 (Eval Time: 88.1677 s)
+
+[[ 77190  70286]
+ [147344  73022]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 13 acc 0.4510 uar 0.4445 f1 0.4527 (Eval Time: 759.2880 s)
+Epoch 14, Iter 0: Data Load Time: 0.0217s, Model Process Time: 0.2168s
+Epoch 14, Iter 1: Data Load Time: 0.0294s, Model Process Time: 0.3378s
+Epoch 14, Iter 2: Data Load Time: 0.0263s, Model Process Time: 0.1856s
+Epoch 14, Iter 3: Data Load Time: 0.0125s, Model Process Time: 0.1405s
+Epoch 14 finished in 0.9711 seconds.
+saving the model at the end of epoch 14, iters 56
+End of training epoch 14 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 14 / 60 acc 0.4041 uar 0.4282 f1 0.3999 (Eval Time: 87.2922 s)
+
+[[ 76502  70974]
+ [145968  74398]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 14 acc 0.4525 uar 0.4469 f1 0.4545 (Eval Time: 759.3150 s)
+Epoch 15, Iter 0: Data Load Time: 0.0305s, Model Process Time: 0.3749s
+Epoch 15, Iter 1: Data Load Time: 0.0334s, Model Process Time: 0.2518s
+Epoch 15, Iter 2: Data Load Time: 0.0266s, Model Process Time: 0.1672s
+Cur epoch 15 loss regression:2.6243 mse:275.6389 cycle:210417.7500 gcnet_recon:5.8798
+Epoch 15, Iter 3: Data Load Time: 0.0098s, Model Process Time: 0.0748s
+Epoch 15 finished in 0.9723 seconds.
+saving the model at the end of epoch 15, iters 60
+End of training epoch 15 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 15 / 60 acc 0.4041 uar 0.4267 f1 0.4010 (Eval Time: 86.9709 s)
+
+[[ 75135  72341]
+ [144596  75770]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 15 acc 0.4514 uar 0.4466 f1 0.4536 (Eval Time: 742.4056 s)
+Epoch 16, Iter 0: Data Load Time: 0.0209s, Model Process Time: 0.2140s
+Epoch 16, Iter 1: Data Load Time: 0.0244s, Model Process Time: 0.2734s
+Epoch 16, Iter 2: Data Load Time: 0.0274s, Model Process Time: 0.2817s
+Epoch 16, Iter 3: Data Load Time: 0.0109s, Model Process Time: 0.0720s
+Epoch 16 finished in 0.9252 seconds.
+saving the model at the end of epoch 16, iters 64
+End of training epoch 16 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 16 / 60 acc 0.4015 uar 0.4228 f1 0.3991 (Eval Time: 85.0057 s)
+
+[[ 73530  73946]
+ [143904  76462]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 16 acc 0.4512 uar 0.4469 f1 0.4536 (Eval Time: 727.0368 s)
+Epoch 17, Iter 0: Data Load Time: 0.0231s, Model Process Time: 0.2778s
+Epoch 17, Iter 1: Data Load Time: 0.0238s, Model Process Time: 0.2071s
+Epoch 17, Iter 2: Data Load Time: 0.0215s, Model Process Time: 0.2114s
+Epoch 17, Iter 3: Data Load Time: 0.0119s, Model Process Time: 0.1199s
+Epoch 17 finished in 0.8971 seconds.
+saving the model at the end of epoch 17, iters 68
+End of training epoch 17 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 17 / 60 acc 0.4054 uar 0.4259 f1 0.4035 (Eval Time: 83.6316 s)
+
+[[ 73521  73955]
+ [142535  77831]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 17 acc 0.4512 uar 0.4473 f1 0.4538 (Eval Time: 739.4361 s)
+Epoch 18, Iter 0: Data Load Time: 0.0231s, Model Process Time: 0.2597s
+Cur epoch 18 loss regression:7.1222 mse:1251.6985 cycle:761488.3750 gcnet_recon:76.9441
+Epoch 18, Iter 1: Data Load Time: 0.0272s, Model Process Time: 0.2749s
+Epoch 18, Iter 2: Data Load Time: 0.0223s, Model Process Time: 0.1533s
+Epoch 18, Iter 3: Data Load Time: 0.0113s, Model Process Time: 0.1352s
+Epoch 18 finished in 0.9174 seconds.
+saving the model at the end of epoch 18, iters 72
+End of training epoch 18 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 18 / 60 acc 0.4061 uar 0.4259 f1 0.4045 (Eval Time: 85.7196 s)
+
+[[ 73059  74417]
+ [141846  78520]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 18 acc 0.4501 uar 0.4472 f1 0.4530 (Eval Time: 740.7495 s)
+Epoch 19, Iter 0: Data Load Time: 0.0237s, Model Process Time: 0.2802s
+Epoch 19, Iter 1: Data Load Time: 0.0339s, Model Process Time: 0.3412s
+Epoch 19, Iter 2: Data Load Time: 0.0254s, Model Process Time: 0.1781s
+Epoch 19, Iter 3: Data Load Time: 0.0087s, Model Process Time: 0.0818s
+Epoch 19 finished in 0.9736 seconds.
+saving the model at the end of epoch 19, iters 76
+End of training epoch 19 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 19 / 60 acc 0.4074 uar 0.4261 f1 0.4061 (Eval Time: 86.6492 s)
+
+[[ 72830  74646]
+ [141385  78981]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 19 acc 0.4512 uar 0.4477 f1 0.4541 (Eval Time: 744.9026 s)
+Epoch 20, Iter 0: Data Load Time: 0.0206s, Model Process Time: 0.2139s
+Epoch 20, Iter 1: Data Load Time: 0.0255s, Model Process Time: 0.2762s
+Epoch 20, Iter 2: Data Load Time: 0.0292s, Model Process Time: 0.2506s
+Cur epoch 20 loss regression:7.1269 mse:1419.7383 cycle:704334.8750 gcnet_recon:6.8104
+Epoch 20, Iter 3: Data Load Time: 0.0151s, Model Process Time: 0.1338s
+Epoch 20 finished in 0.9696 seconds.
+saving the model at the end of epoch 20, iters 80
+End of training epoch 20 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+  [Model Opt] forward: 0.1893s, zero_grad: 0.0003s, backward: 0.1549s, step: 0.0027s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0478s
+  [Model Opt] forward: 0.1010s, zero_grad: 0.0003s, backward: 0.1412s, step: 0.0026s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0237s
+  [Model Opt] forward: 0.0257s, zero_grad: 0.0003s, backward: 0.0403s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4184, 'F1_score': 0.4049, 'Acc_7': 0.5171, 'MAE': 1.0586}
+MetricsTop Evaluation: {'Acc_2': 0.4015, 'F1_score': 0.3933, 'Acc_7': 0.1938, 'MAE': 1.7563}
+MetricsTop Evaluation: {'Acc_2': 0.4497, 'F1_score': 0.4502, 'Acc_7': 0.1419, 'MAE': 1.8116}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0392s
+  [Model Opt] forward: 0.0808s, zero_grad: 0.0003s, backward: 0.1098s, step: 0.0036s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0528s
+  [Model Opt] forward: 0.1859s, zero_grad: 0.0003s, backward: 0.1545s, step: 0.0026s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0478s
+  [Model Opt] forward: 0.0944s, zero_grad: 0.0003s, backward: 0.1412s, step: 0.0025s
+    [Backward] Loss Calc: 0.0169s, Backward Prop: 0.0254s
+  [Model Opt] forward: 0.0303s, zero_grad: 0.0003s, backward: 0.0423s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3956, 'F1_score': 0.3841, 'Acc_7': 0.5573, 'MAE': 1.012}
+MetricsTop Evaluation: {'Acc_2': 0.3988, 'F1_score': 0.3925, 'Acc_7': 0.1925, 'MAE': 1.7508}
+MetricsTop Evaluation: {'Acc_2': 0.4497, 'F1_score': 0.451, 'Acc_7': 0.1437, 'MAE': 1.8156}
+    [Backward] Loss Calc: 0.0969s, Backward Prop: 0.0480s
+  [Model Opt] forward: 0.0927s, zero_grad: 0.0003s, backward: 0.1449s, step: 0.0026s
+    [Backward] Loss Calc: 0.0765s, Backward Prop: 0.0406s
+  [Model Opt] forward: 0.1725s, zero_grad: 0.0003s, backward: 0.1173s, step: 0.0025s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.1054s, zero_grad: 0.0002s, backward: 0.1545s, step: 0.0026s
+    [Backward] Loss Calc: 0.0177s, Backward Prop: 0.0306s
+  [Model Opt] forward: 0.0330s, zero_grad: 0.0003s, backward: 0.0483s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4419, 'F1_score': 0.4309, 'Acc_7': 0.5872, 'MAE': 0.9237}
+MetricsTop Evaluation: {'Acc_2': 0.4021, 'F1_score': 0.3971, 'Acc_7': 0.1932, 'MAE': 1.7485}
+MetricsTop Evaluation: {'Acc_2': 0.451, 'F1_score': 0.4527, 'Acc_7': 0.1427, 'MAE': 1.8181}
+    [Backward] Loss Calc: 0.0807s, Backward Prop: 0.0410s
+  [Model Opt] forward: 0.0849s, zero_grad: 0.0003s, backward: 0.1218s, step: 0.0024s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0477s
+  [Model Opt] forward: 0.1847s, zero_grad: 0.0003s, backward: 0.1411s, step: 0.0025s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0382s
+  [Model Opt] forward: 0.0711s, zero_grad: 0.0003s, backward: 0.1053s, step: 0.0025s
+    [Backward] Loss Calc: 0.0327s, Backward Prop: 0.0419s
+  [Model Opt] forward: 0.0603s, zero_grad: 0.0003s, backward: 0.0746s, step: 0.0026s
+MetricsTop Evaluation: {'Acc_2': 0.4021, 'F1_score': 0.3959, 'Acc_7': 0.5451, 'MAE': 1.0312}
+MetricsTop Evaluation: {'Acc_2': 0.4041, 'F1_score': 0.3999, 'Acc_7': 0.1938, 'MAE': 1.746}
+MetricsTop Evaluation: {'Acc_2': 0.4525, 'F1_score': 0.4545, 'Acc_7': 0.1421, 'MAE': 1.82}
+    [Backward] Loss Calc: 0.1078s, Backward Prop: 0.0543s
+  [Model Opt] forward: 0.1994s, zero_grad: 0.0003s, backward: 0.1622s, step: 0.0024s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0477s
+  [Model Opt] forward: 0.0985s, zero_grad: 0.0003s, backward: 0.1411s, step: 0.0026s
+    [Backward] Loss Calc: 0.0596s, Backward Prop: 0.0344s
+  [Model Opt] forward: 0.0649s, zero_grad: 0.0003s, backward: 0.0940s, step: 0.0026s
+    [Backward] Loss Calc: 0.0167s, Backward Prop: 0.0257s
+  [Model Opt] forward: 0.0284s, zero_grad: 0.0003s, backward: 0.0425s, step: 0.0023s
+MetricsTop Evaluation: {'Acc_2': 0.411, 'F1_score': 0.4118, 'Acc_7': 0.5961, 'MAE': 0.9383}
+MetricsTop Evaluation: {'Acc_2': 0.4041, 'F1_score': 0.401, 'Acc_7': 0.1957, 'MAE': 1.7442}
+MetricsTop Evaluation: {'Acc_2': 0.4514, 'F1_score': 0.4536, 'Acc_7': 0.1419, 'MAE': 1.8214}
+    [Backward] Loss Calc: 0.0797s, Backward Prop: 0.0408s
+  [Model Opt] forward: 0.0830s, zero_grad: 0.0003s, backward: 0.1206s, step: 0.0025s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0388s
+  [Model Opt] forward: 0.1582s, zero_grad: 0.0003s, backward: 0.1058s, step: 0.0025s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0532s
+  [Model Opt] forward: 0.1135s, zero_grad: 0.0002s, backward: 0.1547s, step: 0.0027s
+    [Backward] Loss Calc: 0.0168s, Backward Prop: 0.0240s
+  [Model Opt] forward: 0.0248s, zero_grad: 0.0003s, backward: 0.0409s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3875, 'F1_score': 0.371, 'Acc_7': 0.5433, 'MAE': 0.9947}
+MetricsTop Evaluation: {'Acc_2': 0.4015, 'F1_score': 0.3991, 'Acc_7': 0.1938, 'MAE': 1.7421}
+MetricsTop Evaluation: {'Acc_2': 0.4512, 'F1_score': 0.4536, 'Acc_7': 0.1435, 'MAE': 1.8244}
+    [Backward] Loss Calc: 0.1072s, Backward Prop: 0.0505s
+  [Model Opt] forward: 0.1070s, zero_grad: 0.0003s, backward: 0.1577s, step: 0.0022s
+    [Backward] Loss Calc: 0.0513s, Backward Prop: 0.0320s
+  [Model Opt] forward: 0.1161s, zero_grad: 0.0003s, backward: 0.0833s, step: 0.0022s
+    [Backward] Loss Calc: 0.0760s, Backward Prop: 0.0379s
+  [Model Opt] forward: 0.0881s, zero_grad: 0.0002s, backward: 0.1139s, step: 0.0021s
+    [Backward] Loss Calc: 0.0320s, Backward Prop: 0.0354s
+  [Model Opt] forward: 0.0481s, zero_grad: 0.0002s, backward: 0.0674s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.3981, 'F1_score': 0.3882, 'Acc_7': 0.6024, 'MAE': 0.865}
+MetricsTop Evaluation: {'Acc_2': 0.4054, 'F1_score': 0.4035, 'Acc_7': 0.1944, 'MAE': 1.7405}
+MetricsTop Evaluation: {'Acc_2': 0.4512, 'F1_score': 0.4538, 'Acc_7': 0.1446, 'MAE': 1.8251}
+    [Backward] Loss Calc: 0.0986s, Backward Prop: 0.0491s
+  [Model Opt] forward: 0.0998s, zero_grad: 0.0003s, backward: 0.1477s, step: 0.0026s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0387s
+  [Model Opt] forward: 0.1599s, zero_grad: 0.0003s, backward: 0.1058s, step: 0.0025s
+    [Backward] Loss Calc: 0.0510s, Backward Prop: 0.0336s
+  [Model Opt] forward: 0.0606s, zero_grad: 0.0003s, backward: 0.0846s, step: 0.0024s
+    [Backward] Loss Calc: 0.0326s, Backward Prop: 0.0413s
+  [Model Opt] forward: 0.0546s, zero_grad: 0.0003s, backward: 0.0739s, step: 0.0038s
+MetricsTop Evaluation: {'Acc_2': 0.4037, 'F1_score': 0.3961, 'Acc_7': 0.59, 'MAE': 0.8942}
+MetricsTop Evaluation: {'Acc_2': 0.4061, 'F1_score': 0.4045, 'Acc_7': 0.1944, 'MAE': 1.7389}
+MetricsTop Evaluation: {'Acc_2': 0.4501, 'F1_score': 0.453, 'Acc_7': 0.1454, 'MAE': 1.8262}
+    [Backward] Loss Calc: 0.1076s, Backward Prop: 0.0543s
+  [Model Opt] forward: 0.1047s, zero_grad: 0.0003s, backward: 0.1619s, step: 0.0027s
+    [Backward] Loss Calc: 0.0935s, Backward Prop: 0.0478s
+  [Model Opt] forward: 0.1880s, zero_grad: 0.0003s, backward: 0.1413s, step: 0.0025s
+    [Backward] Loss Calc: 0.0656s, Backward Prop: 0.0350s
+  [Model Opt] forward: 0.0688s, zero_grad: 0.0003s, backward: 0.1007s, step: 0.0026s
+    [Backward] Loss Calc: 0.0174s, Backward Prop: 0.0299s
+  [Model Opt] forward: 0.0301s, zero_grad: 0.0003s, backward: 0.0473s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3696, 'F1_score': 0.3662, 'Acc_7': 0.5983, 'MAE': 0.928}
+MetricsTop Evaluation: {'Acc_2': 0.4074, 'F1_score': 0.4061, 'Acc_7': 0.1926, 'MAE': 1.7382}
+MetricsTop Evaluation: {'Acc_2': 0.4512, 'F1_score': 0.4541, 'Acc_7': 0.1444, 'MAE': 1.8263}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0414s
+  [Model Opt] forward: 0.0814s, zero_grad: 0.0003s, backward: 0.1221s, step: 0.0026s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0389s
+  [Model Opt] forward: 0.1609s, zero_grad: 0.0003s, backward: 0.1060s, step: 0.0023s
+    [Backward] Loss Calc: 0.0931s, Backward Prop: 0.0475s
+  [Model Opt] forward: 0.0968s, zero_grad: 0.0002s, backward: 0.1407s, step: 0.0037s
+    [Backward] Loss Calc: 0.0328s, Backward Prop: 0.0417s
+  [Model Opt] forward: 0.0537s, zero_grad: 0.0003s, backward: 0.0745s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.411, 'F1_score': 0.3879, 'Acc_7': 0.5564, 'MAE': 0.9353}
+MetricsTop Evaluation: /hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 20 / 60 acc 0.4087 uar 0.4264 f1 0.4077 (Eval Time: 84.7400 s)
+
+[[ 72604  74872]
+ [140925  79441]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 20 acc 0.4514 uar 0.4481 f1 0.4544 (Eval Time: 733.4138 s)
+Epoch 21, Iter 0: Data Load Time: 0.0175s, Model Process Time: 0.1623s
+Epoch 21, Iter 1: Data Load Time: 0.0241s, Model Process Time: 0.3405s
+Epoch 21, Iter 2: Data Load Time: 0.0313s, Model Process Time: 0.2713s
+Epoch 21, Iter 3: Data Load Time: 0.0116s, Model Process Time: 0.0794s
+Epoch 21 finished in 0.9385 seconds.
+saving the model at the end of epoch 21, iters 84
+End of training epoch 21 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 21 / 60 acc 0.4081 uar 0.4254 f1 0.4073 (Eval Time: 83.0846 s)
+
+[[ 72148  75328]
+ [140697  79669]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 21 acc 0.4508 uar 0.4482 f1 0.4539 (Eval Time: 728.1592 s)
+Epoch 22, Iter 0: Data Load Time: 0.0216s, Model Process Time: 0.2175s
+Epoch 22, Iter 1: Data Load Time: 0.0254s, Model Process Time: 0.3037s
+Epoch 22, Iter 2: Data Load Time: 0.0300s, Model Process Time: 0.2733s
+Epoch 22, Iter 3: Data Load Time: 0.0123s, Model Process Time: 0.0767s
+Epoch 22 finished in 0.9610 seconds.
+saving the model at the end of epoch 22, iters 88
+End of training epoch 22 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 22 / 60 acc 0.4074 uar 0.4262 f1 0.4064 (Eval Time: 82.0211 s)
+
+[[ 72379  75097]
+ [140699  79667]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 22 acc 0.4506 uar 0.4480 f1 0.4537 (Eval Time: 722.6454 s)
+Epoch 23, Iter 0: Data Load Time: 0.0239s, Model Process Time: 0.2623s
+Cur epoch 23 loss regression:6.0561 mse:846.6984 cycle:389229.2812 gcnet_recon:48.0950
+Epoch 23, Iter 1: Data Load Time: 0.0288s, Model Process Time: 0.2641s
+Epoch 23, Iter 2: Data Load Time: 0.0223s, Model Process Time: 0.2711s
+Epoch 23, Iter 3: Data Load Time: 0.0134s, Model Process Time: 0.0701s
+Epoch 23 finished in 0.9666 seconds.
+saving the model at the end of epoch 23, iters 92
+End of training epoch 23 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 23 / 60 acc 0.4061 uar 0.4244 f1 0.4054 (Eval Time: 84.8285 s)
+
+[[ 71694  75782]
+ [140470  79896]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 23 acc 0.4492 uar 0.4475 f1 0.4524 (Eval Time: 725.4842 s)
+Epoch 24, Iter 0: Data Load Time: 0.0199s, Model Process Time: 0.1942s
+Epoch 24, Iter 1: Data Load Time: 0.0278s, Model Process Time: 0.3317s
+Epoch 24, Iter 2: Data Load Time: 0.0299s, Model Process Time: 0.2510s
+Epoch 24, Iter 3: Data Load Time: 0.0115s, Model Process Time: 0.0980s
+Epoch 24 finished in 0.9645 seconds.
+saving the model at the end of epoch 24, iters 96
+End of training epoch 24 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 24 / 60 acc 0.4087 uar 0.4267 f1 0.4081 (Eval Time: 83.8484 s)
+
+[[ 71918  75558]
+ [139786  80580]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 24 acc 0.4488 uar 0.4473 f1 0.4521 (Eval Time: 727.6202 s)
+Epoch 25, Iter 0: Data Load Time: 0.0245s, Model Process Time: 0.3238s
+Epoch 25, Iter 1: Data Load Time: 0.0312s, Model Process Time: 0.2706s
+Epoch 25, Iter 2: Data Load Time: 0.0253s, Model Process Time: 0.1862s
+Cur epoch 25 loss regression:5.3845 mse:737.6796 cycle:302237.5625 gcnet_recon:60.7500
+Epoch 25, Iter 3: Data Load Time: 0.0087s, Model Process Time: 0.0711s
+Epoch 25 finished in 0.9454 seconds.
+saving the model at the end of epoch 25, iters 100
+End of training epoch 25 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 25 / 60 acc 0.4074 uar 0.4251 f1 0.4069 (Eval Time: 83.3112 s)
+
+[[ 71465  76011]
+ [139784  80582]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 25 acc 0.4486 uar 0.4475 f1 0.4519 (Eval Time: 724.6814 s)
+Epoch 26, Iter 0: Data Load Time: 0.0242s, Model Process Time: 0.2612s
+Epoch 26, Iter 1: Data Load Time: 0.0272s, Model Process Time: 0.3233s
+Epoch 26, Iter 2: Data Load Time: 0.0257s, Model Process Time: 0.1706s
+Epoch 26, Iter 3: Data Load Time: 0.0097s, Model Process Time: 0.0981s
+Epoch 26 finished in 0.9404 seconds.
+saving the model at the end of epoch 26, iters 104
+End of training epoch 26 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 26 / 60 acc 0.4081 uar 0.4264 f1 0.4075 (Eval Time: 83.9709 s)
+
+[[ 71694  75782]
+ [139555  80811]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 26 acc 0.4484 uar 0.4476 f1 0.4517 (Eval Time: 733.9042 s)
+Epoch 27, Iter 0: Data Load Time: 0.0197s, Model Process Time: 0.1966s
+Epoch 27, Iter 1: Data Load Time: 0.0320s, Model Process Time: 0.3691s
+Epoch 27, Iter 2: Data Load Time: 0.0276s, Model Process Time: 0.2058s
+Epoch 27, Iter 3: Data Load Time: 0.0087s, Model Process Time: 0.0835s
+Epoch 27 finished in 0.9435 seconds.
+saving the model at the end of epoch 27, iters 108
+End of training epoch 27 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 27 / 60 acc 0.4087 uar 0.4272 f1 0.4081 (Eval Time: 86.2193 s)
+
+[[ 71919  75557]
+ [139553  80813]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 27 acc 0.4475 uar 0.4472 f1 0.4508 (Eval Time: 744.6555 s)
+Epoch 28, Iter 0: Data Load Time: 0.0195s, Model Process Time: 0.1916s
+Cur epoch 28 loss regression:6.7256 mse:664.0484 cycle:239009.2500 gcnet_recon:66.6790
+Epoch 28, Iter 1: Data Load Time: 0.0295s, Model Process Time: 0.3595s
+Epoch 28, Iter 2: Data Load Time: 0.0319s, Model Process Time: 0.2530s
+Epoch 28, Iter 3: Data Load Time: 0.0117s, Model Process Time: 0.0772s
+Epoch 28 finished in 0.9878 seconds.
+saving the model at the end of epoch 28, iters 112
+End of training epoch 28 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 28 / 60 acc 0.4114 uar 0.4298 f1 0.4108 (Eval Time: 84.8700 s)
+
+[[ 72371  75105]
+ [139092  81274]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 28 acc 0.4490 uar 0.4492 f1 0.4524 (Eval Time: 745.7960 s)
+Epoch 29, Iter 0: Data Load Time: 0.0240s, Model Process Time: 0.2795s
+Epoch 29, Iter 1: Data Load Time: 0.0293s, Model Process Time: 0.2940s
+Epoch 29, Iter 2: Data Load Time: 0.0292s, Model Process Time: 0.2511s
+Epoch 29, Iter 3: Data Load Time: 0.0142s, Model Process Time: 0.0765s
+Epoch 29 finished in 0.9983 seconds.
+saving the model at the end of epoch 29, iters 116
+End of training epoch 29 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000020
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 29 / 60 acc 0.4114 uar 0.4293 f1 0.4110 (Eval Time: 84.0288 s)
+
+[[ 71915  75561]
+ [138634  81732]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 29 acc 0.4488 uar 0.4488 f1 0.4522 (Eval Time: 739.0119 s)
+Epoch 30, Iter 0: Data Load Time: 0.0238s, Model Process Time: 0.3480s
+Epoch 30, Iter 1: Data Load Time: 0.0308s, Model Process Time: 0.1581s
+{'Acc_2': 0.4087, 'F1_score': 0.4077, 'Acc_7': 0.1894, 'MAE': 1.7374}
+MetricsTop Evaluation: {'Acc_2': 0.4514, 'F1_score': 0.4544, 'Acc_7': 0.1433, 'MAE': 1.8258}
+    [Backward] Loss Calc: 0.0541s, Backward Prop: 0.0347s
+  [Model Opt] forward: 0.0654s, zero_grad: 0.0003s, backward: 0.0889s, step: 0.0024s
+    [Backward] Loss Calc: 0.0931s, Backward Prop: 0.0479s
+  [Model Opt] forward: 0.1874s, zero_grad: 0.0003s, backward: 0.1410s, step: 0.0026s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.1036s, zero_grad: 0.0003s, backward: 0.1548s, step: 0.0024s
+    [Backward] Loss Calc: 0.0174s, Backward Prop: 0.0269s
+  [Model Opt] forward: 0.0290s, zero_grad: 0.0003s, backward: 0.0444s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4029, 'F1_score': 0.3947, 'Acc_7': 0.5781, 'MAE': 0.9335}
+MetricsTop Evaluation: {'Acc_2': 0.4081, 'F1_score': 0.4073, 'Acc_7': 0.1882, 'MAE': 1.7361}
+MetricsTop Evaluation: {'Acc_2': 0.4508, 'F1_score': 0.4539, 'Acc_7': 0.144, 'MAE': 1.8266}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0384s
+  [Model Opt] forward: 0.0889s, zero_grad: 0.0003s, backward: 0.1191s, step: 0.0020s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0455s
+  [Model Opt] forward: 0.1531s, zero_grad: 0.0003s, backward: 0.1389s, step: 0.0022s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0501s
+  [Model Opt] forward: 0.1085s, zero_grad: 0.0002s, backward: 0.1517s, step: 0.0023s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0250s
+  [Model Opt] forward: 0.0302s, zero_grad: 0.0002s, backward: 0.0416s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.3883, 'F1_score': 0.3801, 'Acc_7': 0.6011, 'MAE': 0.9037}
+MetricsTop Evaluation: {'Acc_2': 0.4074, 'F1_score': 0.4064, 'Acc_7': 0.1913, 'MAE': 1.7358}
+MetricsTop Evaluation: {'Acc_2': 0.4506, 'F1_score': 0.4537, 'Acc_7': 0.1435, 'MAE': 1.8263}
+    [Backward] Loss Calc: 0.0986s, Backward Prop: 0.0456s
+  [Model Opt] forward: 0.1052s, zero_grad: 0.0003s, backward: 0.1443s, step: 0.0032s
+    [Backward] Loss Calc: 0.0763s, Backward Prop: 0.0382s
+  [Model Opt] forward: 0.1404s, zero_grad: 0.0003s, backward: 0.1145s, step: 0.0021s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0501s
+  [Model Opt] forward: 0.1055s, zero_grad: 0.0002s, backward: 0.1516s, step: 0.0032s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0241s
+  [Model Opt] forward: 0.0261s, zero_grad: 0.0002s, backward: 0.0407s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.394, 'F1_score': 0.3855, 'Acc_7': 0.5922, 'MAE': 0.8924}
+MetricsTop Evaluation: {'Acc_2': 0.4061, 'F1_score': 0.4054, 'Acc_7': 0.1901, 'MAE': 1.7349}
+MetricsTop Evaluation: {'Acc_2': 0.4492, 'F1_score': 0.4524, 'Acc_7': 0.1444, 'MAE': 1.8274}
+    [Backward] Loss Calc: 0.0707s, Backward Prop: 0.0367s
+  [Model Opt] forward: 0.0778s, zero_grad: 0.0003s, backward: 0.1074s, step: 0.0023s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0500s
+  [Model Opt] forward: 0.1671s, zero_grad: 0.0003s, backward: 0.1515s, step: 0.0023s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0450s
+  [Model Opt] forward: 0.1013s, zero_grad: 0.0003s, backward: 0.1384s, step: 0.0020s
+    [Backward] Loss Calc: 0.0255s, Backward Prop: 0.0298s
+  [Model Opt] forward: 0.0379s, zero_grad: 0.0002s, backward: 0.0554s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.394, 'F1_score': 0.3898, 'Acc_7': 0.571, 'MAE': 0.9726}
+MetricsTop Evaluation: {'Acc_2': 0.4087, 'F1_score': 0.4081, 'Acc_7': 0.1901, 'MAE': 1.7341}
+MetricsTop Evaluation: {'Acc_2': 0.4488, 'F1_score': 0.4521, 'Acc_7': 0.1439, 'MAE': 1.8275}
+    [Backward] Loss Calc: 0.0969s, Backward Prop: 0.0456s
+  [Model Opt] forward: 0.1688s, zero_grad: 0.0003s, backward: 0.1425s, step: 0.0031s
+    [Backward] Loss Calc: 0.1018s, Backward Prop: 0.0500s
+  [Model Opt] forward: 0.1061s, zero_grad: 0.0003s, backward: 0.1519s, step: 0.0021s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0364s
+  [Model Opt] forward: 0.0742s, zero_grad: 0.0003s, backward: 0.1034s, step: 0.0020s
+    [Backward] Loss Calc: 0.0165s, Backward Prop: 0.0241s
+  [Model Opt] forward: 0.0258s, zero_grad: 0.0002s, backward: 0.0406s, step: 0.0019s
+MetricsTop Evaluation: {'Acc_2': 0.394, 'F1_score': 0.3907, 'Acc_7': 0.6094, 'MAE': 0.8919}
+MetricsTop Evaluation: {'Acc_2': 0.4074, 'F1_score': 0.4069, 'Acc_7': 0.1894, 'MAE': 1.733}
+MetricsTop Evaluation: {'Acc_2': 0.4486, 'F1_score': 0.4519, 'Acc_7': 0.145, 'MAE': 1.8277}
+    [Backward] Loss Calc: 0.0973s, Backward Prop: 0.0450s
+  [Model Opt] forward: 0.1072s, zero_grad: 0.0003s, backward: 0.1424s, step: 0.0021s
+    [Backward] Loss Calc: 0.1019s, Backward Prop: 0.0503s
+  [Model Opt] forward: 0.1581s, zero_grad: 0.0003s, backward: 0.1523s, step: 0.0022s
+    [Backward] Loss Calc: 0.0595s, Backward Prop: 0.0326s
+  [Model Opt] forward: 0.0713s, zero_grad: 0.0002s, backward: 0.0921s, step: 0.0021s
+    [Backward] Loss Calc: 0.0254s, Backward Prop: 0.0299s
+  [Model Opt] forward: 0.0389s, zero_grad: 0.0002s, backward: 0.0553s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.433, 'F1_score': 0.4289, 'Acc_7': 0.5849, 'MAE': 0.9387}
+MetricsTop Evaluation: {'Acc_2': 0.4081, 'F1_score': 0.4075, 'Acc_7': 0.1901, 'MAE': 1.7325}
+MetricsTop Evaluation: {'Acc_2': 0.4484, 'F1_score': 0.4517, 'Acc_7': 0.1454, 'MAE': 1.8265}
+    [Backward] Loss Calc: 0.0708s, Backward Prop: 0.0395s
+  [Model Opt] forward: 0.0767s, zero_grad: 0.0003s, backward: 0.1103s, step: 0.0024s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.2014s, zero_grad: 0.0003s, backward: 0.1548s, step: 0.0023s
+    [Backward] Loss Calc: 0.0764s, Backward Prop: 0.0403s
+  [Model Opt] forward: 0.0787s, zero_grad: 0.0003s, backward: 0.1168s, step: 0.0026s
+    [Backward] Loss Calc: 0.0163s, Backward Prop: 0.0403s
+  [Model Opt] forward: 0.0227s, zero_grad: 0.0003s, backward: 0.0566s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.437, 'F1_score': 0.4321, 'Acc_7': 0.6011, 'MAE': 0.903}
+MetricsTop Evaluation: {'Acc_2': 0.4087, 'F1_score': 0.4081, 'Acc_7': 0.1894, 'MAE': 1.7318}
+MetricsTop Evaluation: {'Acc_2': 0.4475, 'F1_score': 0.4508, 'Acc_7': 0.1456, 'MAE': 1.825}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0394s
+  [Model Opt] forward: 0.0725s, zero_grad: 0.0003s, backward: 0.1100s, step: 0.0025s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0531s
+  [Model Opt] forward: 0.1915s, zero_grad: 0.0003s, backward: 0.1553s, step: 0.0021s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0481s
+  [Model Opt] forward: 0.0997s, zero_grad: 0.0003s, backward: 0.1416s, step: 0.0025s
+    [Backward] Loss Calc: 0.0170s, Backward Prop: 0.0260s
+  [Model Opt] forward: 0.0300s, zero_grad: 0.0003s, backward: 0.0430s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.3842, 'F1_score': 0.383, 'Acc_7': 0.6001, 'MAE': 0.9028}
+MetricsTop Evaluation: {'Acc_2': 0.4114, 'F1_score': 0.4108, 'Acc_7': 0.1894, 'MAE': 1.7308}
+MetricsTop Evaluation: {'Acc_2': 0.449, 'F1_score': 0.4524, 'Acc_7': 0.146, 'MAE': 1.825}
+    [Backward] Loss Calc: 0.1074s, Backward Prop: 0.0539s
+  [Model Opt] forward: 0.1050s, zero_grad: 0.0003s, backward: 0.1613s, step: 0.0027s
+    [Backward] Loss Calc: 0.0765s, Backward Prop: 0.0406s
+  [Model Opt] forward: 0.1669s, zero_grad: 0.0003s, backward: 0.1172s, step: 0.0026s
+    [Backward] Loss Calc: 0.0932s, Backward Prop: 0.0475s
+  [Model Opt] forward: 0.0978s, zero_grad: 0.0003s, backward: 0.1407s, step: 0.0037s
+    [Backward] Loss Calc: 0.0171s, Backward Prop: 0.0264s
+  [Model Opt] forward: 0.0290s, zero_grad: 0.0003s, backward: 0.0435s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4338, 'F1_score': 0.4271, 'Acc_7': 0.6096, 'MAE': 0.8409}
+MetricsTop Evaluation: {'Acc_2': 0.4114, 'F1_score': 0.411, 'Acc_7': 0.1876, 'MAE': 1.7298}
+MetricsTop Evaluation: {'Acc_2': 0.4488, 'F1_score': 0.4522, 'Acc_7': 0.1464, 'MAE': 1.8239}
+    [Backward] Loss Calc: 0.0985s, Backward Prop: 0.0489s
+  [Model Opt] forward: 0.1878s, zero_grad: 0.0004s, backward: 0.1475s, step: 0.0036s
+    [Backward] Loss Calc: 0.0513s, Backward Prop: 0.0335s
+  [Model Opt] forward: 0.0653s, zero_grad: 0.0003s, backward: 0.0849s, step: 0.0025s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0525s
+Epoch 30, Iter 2: Data Load Time: 0.0282s, Model Process Time: 0.2716s
+Cur epoch 30 loss regression:4.5511 mse:859.6532 cycle:290000.0000 gcnet_recon:3.3433
+Epoch 30, Iter 3: Data Load Time: 0.0110s, Model Process Time: 0.0853s
+Epoch 30 finished in 0.9774 seconds.
+saving the model at the end of epoch 30, iters 120
+End of training epoch 30 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000019
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 30 / 60 acc 0.4107 uar 0.4288 f1 0.4106 (Eval Time: 86.8096 s)
+
+[[ 71466  76010]
+ [138148  82218]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 30 acc 0.4497 uar 0.4495 f1 0.4530 (Eval Time: 741.2598 s)
+Epoch 31, Iter 0: Data Load Time: 0.0214s, Model Process Time: 0.1966s
+Epoch 31, Iter 1: Data Load Time: 0.0291s, Model Process Time: 0.3574s
+Epoch 31, Iter 2: Data Load Time: 0.0332s, Model Process Time: 0.2530s
+Epoch 31, Iter 3: Data Load Time: 0.0100s, Model Process Time: 0.0834s
+Epoch 31 finished in 0.9846 seconds.
+saving the model at the end of epoch 31, iters 124
+End of training epoch 31 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000019
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 31 / 60 acc 0.4107 uar 0.4291 f1 0.4104 (Eval Time: 87.8647 s)
+
+[[ 71695  75781]
+ [138373  81993]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 31 acc 0.4484 uar 0.4481 f1 0.4517 (Eval Time: 753.1569 s)
+Epoch 32, Iter 0: Data Load Time: 0.0214s, Model Process Time: 0.2115s
+Epoch 32, Iter 1: Data Load Time: 0.0316s, Model Process Time: 0.3657s
+Epoch 32, Iter 2: Data Load Time: 0.0285s, Model Process Time: 0.1880s
+Epoch 32, Iter 3: Data Load Time: 0.0095s, Model Process Time: 0.0789s
+Epoch 32 finished in 0.9358 seconds.
+saving the model at the end of epoch 32, iters 128
+End of training epoch 32 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000018
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 32 / 60 acc 0.4101 uar 0.4286 f1 0.4097 (Eval Time: 87.7434 s)
+
+[[ 71697  75779]
+ [138580  81786]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 32 acc 0.4480 uar 0.4478 f1 0.4513 (Eval Time: 755.2808 s)
+Epoch 33, Iter 0: Data Load Time: 0.0265s, Model Process Time: 0.3498s
+Cur epoch 33 loss regression:5.7290 mse:605.9025 cycle:195240.5000 gcnet_recon:64.3742
+Epoch 33, Iter 1: Data Load Time: 0.0255s, Model Process Time: 0.2035s
+Epoch 33, Iter 2: Data Load Time: 0.0249s, Model Process Time: 0.1921s
+Epoch 33, Iter 3: Data Load Time: 0.0090s, Model Process Time: 0.0700s
+Epoch 33 finished in 0.9119 seconds.
+saving the model at the end of epoch 33, iters 132
+End of training epoch 33 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000017
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 33 / 60 acc 0.4127 uar 0.4305 f1 0.4127 (Eval Time: 85.1745 s)
+
+[[ 71464  76012]
+ [137431  82935]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 33 acc 0.4483 uar 0.4485 f1 0.4517 (Eval Time: 730.2557 s)
+Epoch 34, Iter 0: Data Load Time: 0.0244s, Model Process Time: 0.2618s
+Epoch 34, Iter 1: Data Load Time: 0.0844s, Model Process Time: 0.2753s
+Epoch 34, Iter 2: Data Load Time: 0.0234s, Model Process Time: 0.1647s
+Epoch 34, Iter 3: Data Load Time: 0.0087s, Model Process Time: 0.0759s
+Epoch 34 finished in 0.9190 seconds.
+saving the model at the end of epoch 34, iters 136
+End of training epoch 34 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000017
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 34 / 60 acc 0.4140 uar 0.4315 f1 0.4141 (Eval Time: 83.8325 s)
+
+[[ 71460  76016]
+ [136966  83400]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 34 acc 0.4503 uar 0.4509 f1 0.4537 (Eval Time: 733.9843 s)
+Epoch 35, Iter 0: Data Load Time: 0.0188s, Model Process Time: 0.2098s
+Epoch 35, Iter 1: Data Load Time: 0.0305s, Model Process Time: 0.3389s
+Epoch 35, Iter 2: Data Load Time: 0.0265s, Model Process Time: 0.1904s
+Cur epoch 35 loss regression:2.8759 mse:476.9441 cycle:143990.5625 gcnet_recon:39.6036
+Epoch 35, Iter 3: Data Load Time: 0.0105s, Model Process Time: 0.0689s
+Epoch 35 finished in 0.8980 seconds.
+saving the model at the end of epoch 35, iters 140
+End of training epoch 35 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000016
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 35 / 60 acc 0.4147 uar 0.4318 f1 0.4150 (Eval Time: 83.0865 s)
+
+[[ 71232  76244]
+ [136483  83883]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 35 acc 0.4508 uar 0.4522 f1 0.4541 (Eval Time: 729.7327 s)
+Epoch 36, Iter 0: Data Load Time: 0.0190s, Model Process Time: 0.1929s
+Epoch 36, Iter 1: Data Load Time: 0.0309s, Model Process Time: 0.3379s
+Epoch 36, Iter 2: Data Load Time: 0.0315s, Model Process Time: 0.2730s
+Epoch 36, Iter 3: Data Load Time: 0.0118s, Model Process Time: 0.0782s
+Epoch 36 finished in 0.9757 seconds.
+saving the model at the end of epoch 36, iters 144
+End of training epoch 36 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000015
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 36 / 60 acc 0.4134 uar 0.4296 f1 0.4141 (Eval Time: 86.3164 s)
+
+[[ 70094  77382]
+ [135770  84596]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 36 acc 0.4503 uar 0.4524 f1 0.4537 (Eval Time: 737.4038 s)
+Epoch 37, Iter 0: Data Load Time: 0.0207s, Model Process Time: 0.1964s
+Epoch 37, Iter 1: Data Load Time: 0.0285s, Model Process Time: 0.3329s
+Epoch 37, Iter 2: Data Load Time: 0.0280s, Model Process Time: 0.2473s
+Epoch 37, Iter 3: Data Load Time: 0.0109s, Model Process Time: 0.0730s
+Epoch 37 finished in 0.9380 seconds.
+saving the model at the end of epoch 37, iters 148
+End of training epoch 37 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000015
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 37 / 60 acc 0.4134 uar 0.4291 f1 0.4143 (Eval Time: 83.6488 s)
+
+[[ 69641  77835]
+ [135312  85054]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 37 acc 0.4497 uar 0.4517 f1 0.4530 (Eval Time: 729.4088 s)
+Epoch 38, Iter 0: Data Load Time: 0.0236s, Model Process Time: 0.3479s
+Cur epoch 38 loss regression:5.1879 mse:676.7926 cycle:206162.1562 gcnet_recon:30.0289
+Epoch 38, Iter 1: Data Load Time: 0.0275s, Model Process Time: 0.1891s
+Epoch 38, Iter 2: Data Load Time: 0.0255s, Model Process Time: 0.2062s
+Epoch 38, Iter 3: Data Load Time: 0.0125s, Model Process Time: 0.1334s
+Epoch 38 finished in 0.9760 seconds.
+saving the model at the end of epoch 38, iters 152
+End of training epoch 38 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000014
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 38 / 60 acc 0.4134 uar 0.4294 f1 0.4142 (Eval Time: 84.1336 s)
+
+[[ 69870  77606]
+ [135514  84852]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 38 acc 0.4493 uar 0.4515 f1 0.4526 (Eval Time: 720.9973 s)
+Epoch 39, Iter 0: Data Load Time: 0.0208s, Model Process Time: 0.2158s
+Epoch 39, Iter 1: Data Load Time: 0.0315s, Model Process Time: 0.3443s
+Epoch 39, Iter 2: Data Load Time: 0.0221s, Model Process Time: 0.1476s
+Epoch 39, Iter 3: Data Load Time: 0.0038s, Model Process Time: 0.0755s
+Epoch 39 finished in 0.8618 seconds.
+saving the model at the end of epoch 39, iters 156
+End of training epoch 39 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000014
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 39 / 60 acc 0.4161 uar 0.4315 f1 0.4172 (Eval Time: 85.0741 s)
+
+[[ 69413  78063]
+ [133914  86452]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 39 acc 0.4484 uar 0.4513 f1 0.4517 (Eval Time: 717.5601 s)
+  [Model Opt] forward: 0.1044s, zero_grad: 0.0003s, backward: 0.1540s, step: 0.0025s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0397s
+  [Model Opt] forward: 0.0228s, zero_grad: 0.0003s, backward: 0.0563s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4476, 'F1_score': 0.4406, 'Acc_7': 0.5965, 'MAE': 0.869}
+MetricsTop Evaluation: {'Acc_2': 0.4107, 'F1_score': 0.4106, 'Acc_7': 0.1857, 'MAE': 1.7288}
+MetricsTop Evaluation: {'Acc_2': 0.4497, 'F1_score': 0.453, 'Acc_7': 0.146, 'MAE': 1.8228}
+    [Backward] Loss Calc: 0.0705s, Backward Prop: 0.0394s
+  [Model Opt] forward: 0.0776s, zero_grad: 0.0003s, backward: 0.1099s, step: 0.0025s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1897s, zero_grad: 0.0003s, backward: 0.1545s, step: 0.0027s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0476s
+  [Model Opt] forward: 0.1003s, zero_grad: 0.0003s, backward: 0.1410s, step: 0.0026s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0394s
+  [Model Opt] forward: 0.0225s, zero_grad: 0.0003s, backward: 0.0558s, step: 0.0023s
+MetricsTop Evaluation: {'Acc_2': 0.4192, 'F1_score': 0.418, 'Acc_7': 0.5331, 'MAE': 1.0258}
+MetricsTop Evaluation: {'Acc_2': 0.4107, 'F1_score': 0.4104, 'Acc_7': 0.1857, 'MAE': 1.7277}
+MetricsTop Evaluation: {'Acc_2': 0.4484, 'F1_score': 0.4517, 'Acc_7': 0.1464, 'MAE': 1.8212}
+    [Backward] Loss Calc: 0.0791s, Backward Prop: 0.0408s
+  [Model Opt] forward: 0.0818s, zero_grad: 0.0003s, backward: 0.1200s, step: 0.0024s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1980s, zero_grad: 0.0003s, backward: 0.1546s, step: 0.0027s
+    [Backward] Loss Calc: 0.0672s, Backward Prop: 0.0383s
+  [Model Opt] forward: 0.0736s, zero_grad: 0.0003s, backward: 0.1055s, step: 0.0025s
+    [Backward] Loss Calc: 0.0171s, Backward Prop: 0.0281s
+  [Model Opt] forward: 0.0293s, zero_grad: 0.0003s, backward: 0.0453s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4435, 'F1_score': 0.4408, 'Acc_7': 0.5336, 'MAE': 1.0116}
+MetricsTop Evaluation: {'Acc_2': 0.4101, 'F1_score': 0.4097, 'Acc_7': 0.1851, 'MAE': 1.7267}
+MetricsTop Evaluation: {'Acc_2': 0.448, 'F1_score': 0.4513, 'Acc_7': 0.146, 'MAE': 1.8205}
+    [Backward] Loss Calc: 0.1075s, Backward Prop: 0.0514s
+  [Model Opt] forward: 0.1776s, zero_grad: 0.0003s, backward: 0.1589s, step: 0.0023s
+    [Backward] Loss Calc: 0.0763s, Backward Prop: 0.0382s
+  [Model Opt] forward: 0.0795s, zero_grad: 0.0003s, backward: 0.1145s, step: 0.0021s
+    [Backward] Loss Calc: 0.0668s, Backward Prop: 0.0364s
+  [Model Opt] forward: 0.0802s, zero_grad: 0.0002s, backward: 0.1032s, step: 0.0021s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0231s
+  [Model Opt] forward: 0.0261s, zero_grad: 0.0002s, backward: 0.0394s, step: 0.0019s
+MetricsTop Evaluation: {'Acc_2': 0.4037, 'F1_score': 0.405, 'Acc_7': 0.5451, 'MAE': 1.0423}
+MetricsTop Evaluation: {'Acc_2': 0.4127, 'F1_score': 0.4127, 'Acc_7': 0.1863, 'MAE': 1.7254}
+MetricsTop Evaluation: {'Acc_2': 0.4483, 'F1_score': 0.4517, 'Acc_7': 0.1471, 'MAE': 1.8204}
+    [Backward] Loss Calc: 0.0985s, Backward Prop: 0.0454s
+  [Model Opt] forward: 0.1060s, zero_grad: 0.0003s, backward: 0.1439s, step: 0.0021s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0500s
+  [Model Opt] forward: 0.1108s, zero_grad: 0.0003s, backward: 0.1517s, step: 0.0021s
+    [Backward] Loss Calc: 0.0595s, Backward Prop: 0.0326s
+  [Model Opt] forward: 0.0649s, zero_grad: 0.0003s, backward: 0.0921s, step: 0.0021s
+    [Backward] Loss Calc: 0.0168s, Backward Prop: 0.0259s
+  [Model Opt] forward: 0.0296s, zero_grad: 0.0002s, backward: 0.0427s, step: 0.0020s
+MetricsTop Evaluation: {'Acc_2': 0.4159, 'F1_score': 0.4123, 'Acc_7': 0.6025, 'MAE': 0.89}
+MetricsTop Evaluation: {'Acc_2': 0.414, 'F1_score': 0.4141, 'Acc_7': 0.1876, 'MAE': 1.7244}
+MetricsTop Evaluation: {'Acc_2': 0.4503, 'F1_score': 0.4537, 'Acc_7': 0.1481, 'MAE': 1.82}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0385s
+  [Model Opt] forward: 0.0810s, zero_grad: 0.0003s, backward: 0.1191s, step: 0.0022s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0501s
+  [Model Opt] forward: 0.1742s, zero_grad: 0.0003s, backward: 0.1518s, step: 0.0022s
+    [Backward] Loss Calc: 0.0669s, Backward Prop: 0.0361s
+  [Model Opt] forward: 0.0785s, zero_grad: 0.0002s, backward: 0.1031s, step: 0.0024s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0236s
+  [Model Opt] forward: 0.0256s, zero_grad: 0.0002s, backward: 0.0400s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.3948, 'F1_score': 0.3874, 'Acc_7': 0.5946, 'MAE': 0.8668}
+MetricsTop Evaluation: {'Acc_2': 0.4147, 'F1_score': 0.415, 'Acc_7': 0.1888, 'MAE': 1.7235}
+MetricsTop Evaluation: {'Acc_2': 0.4508, 'F1_score': 0.4541, 'Acc_7': 0.1483, 'MAE': 1.8195}
+    [Backward] Loss Calc: 0.0700s, Backward Prop: 0.0387s
+  [Model Opt] forward: 0.0733s, zero_grad: 0.0003s, backward: 0.1087s, step: 0.0037s
+    [Backward] Loss Calc: 0.0931s, Backward Prop: 0.0477s
+  [Model Opt] forward: 0.1850s, zero_grad: 0.0003s, backward: 0.1408s, step: 0.0027s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0531s
+  [Model Opt] forward: 0.1048s, zero_grad: 0.0003s, backward: 0.1548s, step: 0.0027s
+    [Backward] Loss Calc: 0.0172s, Backward Prop: 0.0265s
+  [Model Opt] forward: 0.0288s, zero_grad: 0.0003s, backward: 0.0437s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4143, 'F1_score': 0.4144, 'Acc_7': 0.5975, 'MAE': 0.9098}
+MetricsTop Evaluation: {'Acc_2': 0.4134, 'F1_score': 0.4141, 'Acc_7': 0.1882, 'MAE': 1.7226}
+MetricsTop Evaluation: {'Acc_2': 0.4503, 'F1_score': 0.4537, 'Acc_7': 0.1487, 'MAE': 1.8191}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0368s
+  [Model Opt] forward: 0.0801s, zero_grad: 0.0003s, backward: 0.1074s, step: 0.0022s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0499s
+  [Model Opt] forward: 0.1687s, zero_grad: 0.0003s, backward: 0.1516s, step: 0.0022s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0450s
+  [Model Opt] forward: 0.0973s, zero_grad: 0.0002s, backward: 0.1383s, step: 0.0023s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0241s
+  [Model Opt] forward: 0.0277s, zero_grad: 0.0002s, backward: 0.0407s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.4029, 'F1_score': 0.4009, 'Acc_7': 0.5933, 'MAE': 0.9188}
+MetricsTop Evaluation: {'Acc_2': 0.4134, 'F1_score': 0.4143, 'Acc_7': 0.1894, 'MAE': 1.7217}
+MetricsTop Evaluation: {'Acc_2': 0.4497, 'F1_score': 0.453, 'Acc_7': 0.1489, 'MAE': 1.8172}
+    [Backward] Loss Calc: 0.0986s, Backward Prop: 0.0487s
+  [Model Opt] forward: 0.1887s, zero_grad: 0.0004s, backward: 0.1473s, step: 0.0027s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0383s
+  [Model Opt] forward: 0.0747s, zero_grad: 0.0003s, backward: 0.1054s, step: 0.0026s
+    [Backward] Loss Calc: 0.0762s, Backward Prop: 0.0399s
+  [Model Opt] forward: 0.0803s, zero_grad: 0.0003s, backward: 0.1161s, step: 0.0025s
+    [Backward] Loss Calc: 0.0328s, Backward Prop: 0.0415s
+  [Model Opt] forward: 0.0536s, zero_grad: 0.0003s, backward: 0.0743s, step: 0.0026s
+MetricsTop Evaluation: {'Acc_2': 0.4208, 'F1_score': 0.4147, 'Acc_7': 0.5756, 'MAE': 0.9103}
+MetricsTop Evaluation: {'Acc_2': 0.4134, 'F1_score': 0.4142, 'Acc_7': 0.1888, 'MAE': 1.721}
+MetricsTop Evaluation: {'Acc_2': 0.4493, 'F1_score': 0.4526, 'Acc_7': 0.1494, 'MAE': 1.8154}
+    [Backward] Loss Calc: 0.0809s, Backward Prop: 0.0386s
+  [Model Opt] forward: 0.0865s, zero_grad: 0.0003s, backward: 0.1196s, step: 0.0022s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0502s
+  [Model Opt] forward: 0.1800s, zero_grad: 0.0002s, backward: 0.1517s, step: 0.0021s
+    [Backward] Loss Calc: 0.0509s, Backward Prop: 0.0317s
+  [Model Opt] forward: 0.0578s, zero_grad: 0.0002s, backward: 0.0826s, step: 0.0023s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0244s
+  [Model Opt] forward: 0.0271s, zero_grad: 0.0002s, backward: 0.0409s, step: 0.0019s
+MetricsTop Evaluation: {'Acc_2': 0.4338, 'F1_score': 0.4301, 'Acc_7': 0.6051, 'MAE': 0.8547}
+MetricsTop Evaluation: {'Acc_2': 0.4161, 'F1_score': 0.4172, 'Acc_7': 0.1882, 'MAE': 1.7202}
+MetricsTop Evaluation: {'Acc_2': 0.4484, 'F1_score': 0.4517, 'Acc_7': 0.1483, 'MAE': 1.8152}
+Epoch 40, Iter 0: Data Load Time: 0.0225s, Model Process Time: 0.3117s
+Epoch 40, Iter 1: Data Load Time: 0.0252s, Model Process Time: 0.1886s
+Epoch 40, Iter 2: Data Load Time: 0.0285s, Model Process Time: 0.2752s
+Cur epoch 40 loss regression:3.2475 mse:547.5153 cycle:141619.0156 gcnet_recon:40.3944
+Epoch 40, Iter 3: Data Load Time: 0.0116s, Model Process Time: 0.0741s
+Epoch 40 finished in 0.9411 seconds.
+saving the model at the end of epoch 40, iters 160
+End of training epoch 40 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000013
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 40 / 60 acc 0.4141 uar 0.4295 f1 0.4155 (Eval Time: 83.4450 s)
+
+[[ 68500  78976]
+ [133431  86935]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 40 acc 0.4493 uar 0.4523 f1 0.4525 (Eval Time: 726.2124 s)
+Epoch 41, Iter 0: Data Load Time: 0.0199s, Model Process Time: 0.1953s
+Epoch 41, Iter 1: Data Load Time: 0.0266s, Model Process Time: 0.2800s
+Epoch 41, Iter 2: Data Load Time: 0.0254s, Model Process Time: 0.2427s
+Epoch 41, Iter 3: Data Load Time: 0.0138s, Model Process Time: 0.1356s
+Epoch 41 finished in 0.9398 seconds.
+saving the model at the end of epoch 41, iters 164
+End of training epoch 41 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000012
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 41 / 60 acc 0.4134 uar 0.4287 f1 0.4147 (Eval Time: 83.5217 s)
+
+[[ 68725  78751]
+ [134122  86244]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 41 acc 0.4493 uar 0.4520 f1 0.4525 (Eval Time: 722.5816 s)
+Epoch 42, Iter 0: Data Load Time: 0.0243s, Model Process Time: 0.2615s
+Epoch 42, Iter 1: Data Load Time: 0.0257s, Model Process Time: 0.2748s
+Epoch 42, Iter 2: Data Load Time: 0.0284s, Model Process Time: 0.2758s
+Epoch 42, Iter 3: Data Load Time: 0.0105s, Model Process Time: 0.0691s
+Epoch 42 finished in 0.9707 seconds.
+saving the model at the end of epoch 42, iters 168
+End of training epoch 42 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000012
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 42 / 60 acc 0.4147 uar 0.4297 f1 0.4161 (Eval Time: 83.9356 s)
+
+[[ 68720  78756]
+ [133654  86712]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 42 acc 0.4493 uar 0.4523 f1 0.4525 (Eval Time: 729.1970 s)
+Epoch 43, Iter 0: Data Load Time: 0.0178s, Model Process Time: 0.1578s
+Cur epoch 43 loss regression:5.9178 mse:1010.6063 cycle:247531.2812 gcnet_recon:69.5919
+Epoch 43, Iter 1: Data Load Time: 0.0188s, Model Process Time: 0.1681s
+Epoch 43, Iter 2: Data Load Time: 0.0301s, Model Process Time: 0.3671s
+Epoch 43, Iter 3: Data Load Time: 0.0128s, Model Process Time: 0.1045s
+Epoch 43 finished in 0.8860 seconds.
+saving the model at the end of epoch 43, iters 172
+End of training epoch 43 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000011
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 43 / 60 acc 0.4154 uar 0.4302 f1 0.4168 (Eval Time: 86.2335 s)
+
+[[ 68719  78757]
+ [133428  86938]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 43 acc 0.4506 uar 0.4533 f1 0.4538 (Eval Time: 744.8636 s)
+Epoch 44, Iter 0: Data Load Time: 0.0191s, Model Process Time: 0.2083s
+Epoch 44, Iter 1: Data Load Time: 0.0242s, Model Process Time: 0.2495s
+Epoch 44, Iter 2: Data Load Time: 0.0275s, Model Process Time: 0.2834s
+Epoch 44, Iter 3: Data Load Time: 0.0116s, Model Process Time: 0.0792s
+Epoch 44 finished in 0.9033 seconds.
+saving the model at the end of epoch 44, iters 176
+End of training epoch 44 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000010
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 44 / 60 acc 0.4153 uar 0.4302 f1 0.4167 (Eval Time: 84.7028 s)
+
+[[ 68719  78757]
+ [133430  86936]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 44 acc 0.4503 uar 0.4532 f1 0.4535 (Eval Time: 729.4940 s)
+Epoch 45, Iter 0: Data Load Time: 0.0272s, Model Process Time: 0.3815s
+Epoch 45, Iter 1: Data Load Time: 0.0239s, Model Process Time: 0.1503s
+Epoch 45, Iter 2: Data Load Time: 0.0233s, Model Process Time: 0.2119s
+Cur epoch 45 loss regression:3.6934 mse:523.4835 cycle:119606.1406 gcnet_recon:49.9057
+Epoch 45, Iter 3: Data Load Time: 0.0086s, Model Process Time: 0.0687s
+Epoch 45 finished in 0.8984 seconds.
+saving the model at the end of epoch 45, iters 180
+End of training epoch 45 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000010
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 45 / 60 acc 0.4154 uar 0.4303 f1 0.4168 (Eval Time: 86.0106 s)
+
+[[ 68721  78755]
+ [133427  86939]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 45 acc 0.4510 uar 0.4538 f1 0.4542 (Eval Time: 740.8590 s)
+Epoch 46, Iter 0: Data Load Time: 0.0196s, Model Process Time: 0.1914s
+Epoch 46, Iter 1: Data Load Time: 0.0318s, Model Process Time: 0.3522s
+Epoch 46, Iter 2: Data Load Time: 0.0256s, Model Process Time: 0.1531s
+Epoch 46, Iter 3: Data Load Time: 0.0040s, Model Process Time: 0.0760s
+Epoch 46 finished in 0.8541 seconds.
+saving the model at the end of epoch 46, iters 184
+End of training epoch 46 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000009
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 46 / 60 acc 0.4154 uar 0.4303 f1 0.4168 (Eval Time: 82.8324 s)
+
+[[ 68721  78755]
+ [133427  86939]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 46 acc 0.4514 uar 0.4543 f1 0.4546 (Eval Time: 730.1675 s)
+Epoch 47, Iter 0: Data Load Time: 0.0225s, Model Process Time: 0.2173s
+Epoch 47, Iter 1: Data Load Time: 0.0337s, Model Process Time: 0.3390s
+Epoch 47, Iter 2: Data Load Time: 0.0289s, Model Process Time: 0.1868s
+Epoch 47, Iter 3: Data Load Time: 0.0042s, Model Process Time: 0.0773s
+Epoch 47 finished in 0.9101 seconds.
+saving the model at the end of epoch 47, iters 188
+End of training epoch 47 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000008
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 47 / 60 acc 0.4154 uar 0.4302 f1 0.4168 (Eval Time: 82.9968 s)
+
+[[ 68720  78756]
+ [133427  86939]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 47 acc 0.4525 uar 0.4555 f1 0.4557 (Eval Time: 753.2041 s)
+Epoch 48, Iter 0: Data Load Time: 0.0179s, Model Process Time: 0.1806s
+Cur epoch 48 loss regression:6.8016 mse:758.1981 cycle:183587.7969 gcnet_recon:44.0870
+Epoch 48, Iter 1: Data Load Time: 0.0311s, Model Process Time: 0.3106s
+Epoch 48, Iter 2: Data Load Time: 0.0347s, Model Process Time: 0.2745s
+Epoch 48, Iter 3: Data Load Time: 0.0150s, Model Process Time: 0.0977s
+Epoch 48 finished in 0.9748 seconds.
+saving the model at the end of epoch 48, iters 192
+End of training epoch 48 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000008
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 48 / 60 acc 0.4160 uar 0.4308 f1 0.4175 (Eval Time: 83.4726 s)
+
+[[ 68720  78756]
+ [133198  87168]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 48 acc 0.4523 uar 0.4556 f1 0.4554 (Eval Time: 738.0658 s)
+Epoch 49, Iter 0: Data Load Time: 0.0272s, Model Process Time: 0.3750s
+Epoch 49, Iter 1: Data Load Time: 0.0287s, Model Process Time: 0.1571s
+Epoch 49, Iter 2: Data Load Time: 0.0235s, Model Process Time: 0.2106s
+    [Backward] Loss Calc: 0.0961s, Backward Prop: 0.0460s
+  [Model Opt] forward: 0.1579s, zero_grad: 0.0003s, backward: 0.1424s, step: 0.0018s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0364s
+  [Model Opt] forward: 0.0764s, zero_grad: 0.0002s, backward: 0.1035s, step: 0.0021s
+    [Backward] Loss Calc: 0.1014s, Backward Prop: 0.0499s
+  [Model Opt] forward: 0.1109s, zero_grad: 0.0003s, backward: 0.1512s, step: 0.0022s
+    [Backward] Loss Calc: 0.0165s, Backward Prop: 0.0240s
+  [Model Opt] forward: 0.0277s, zero_grad: 0.0002s, backward: 0.0406s, step: 0.0020s
+MetricsTop Evaluation: {'Acc_2': 0.4314, 'F1_score': 0.4288, 'Acc_7': 0.5715, 'MAE': 0.9326}
+MetricsTop Evaluation: {'Acc_2': 0.4141, 'F1_score': 0.4155, 'Acc_7': 0.1882, 'MAE': 1.7192}
+MetricsTop Evaluation: {'Acc_2': 0.4493, 'F1_score': 0.4525, 'Acc_7': 0.1483, 'MAE': 1.8142}
+    [Backward] Loss Calc: 0.0705s, Backward Prop: 0.0393s
+  [Model Opt] forward: 0.0758s, zero_grad: 0.0003s, backward: 0.1099s, step: 0.0024s
+    [Backward] Loss Calc: 0.0668s, Backward Prop: 0.0389s
+  [Model Opt] forward: 0.1649s, zero_grad: 0.0003s, backward: 0.1058s, step: 0.0025s
+    [Backward] Loss Calc: 0.0931s, Backward Prop: 0.0477s
+  [Model Opt] forward: 0.0899s, zero_grad: 0.0003s, backward: 0.1408s, step: 0.0025s
+    [Backward] Loss Calc: 0.0329s, Backward Prop: 0.0414s
+  [Model Opt] forward: 0.0559s, zero_grad: 0.0003s, backward: 0.0743s, step: 0.0026s
+MetricsTop Evaluation: {'Acc_2': 0.4102, 'F1_score': 0.4074, 'Acc_7': 0.5959, 'MAE': 0.8989}
+MetricsTop Evaluation: {'Acc_2': 0.4134, 'F1_score': 0.4147, 'Acc_7': 0.1882, 'MAE': 1.7186}
+MetricsTop Evaluation: {'Acc_2': 0.4493, 'F1_score': 0.4525, 'Acc_7': 0.1479, 'MAE': 1.813}
+    [Backward] Loss Calc: 0.0989s, Backward Prop: 0.0489s
+  [Model Opt] forward: 0.1015s, zero_grad: 0.0003s, backward: 0.1478s, step: 0.0026s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0387s
+  [Model Opt] forward: 0.1584s, zero_grad: 0.0003s, backward: 0.1058s, step: 0.0037s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0532s
+  [Model Opt] forward: 0.1075s, zero_grad: 0.0003s, backward: 0.1548s, step: 0.0027s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0227s
+  [Model Opt] forward: 0.0231s, zero_grad: 0.0003s, backward: 0.0393s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4062, 'F1_score': 0.4037, 'Acc_7': 0.5952, 'MAE': 0.8672}
+MetricsTop Evaluation: {'Acc_2': 0.4147, 'F1_score': 0.4161, 'Acc_7': 0.1876, 'MAE': 1.718}
+MetricsTop Evaluation: {'Acc_2': 0.4493, 'F1_score': 0.4525, 'Acc_7': 0.1475, 'MAE': 1.8131}
+    [Backward] Loss Calc: 0.0533s, Backward Prop: 0.0339s
+  [Model Opt] forward: 0.0629s, zero_grad: 0.0003s, backward: 0.0873s, step: 0.0025s
+    [Backward] Loss Calc: 0.0594s, Backward Prop: 0.0343s
+  [Model Opt] forward: 0.0663s, zero_grad: 0.0003s, backward: 0.0937s, step: 0.0025s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1994s, zero_grad: 0.0003s, backward: 0.1545s, step: 0.0027s
+    [Backward] Loss Calc: 0.0261s, Backward Prop: 0.0326s
+  [Model Opt] forward: 0.0407s, zero_grad: 0.0003s, backward: 0.0587s, step: 0.0026s
+MetricsTop Evaluation: {'Acc_2': 0.4411, 'F1_score': 0.439, 'Acc_7': 0.5941, 'MAE': 0.8678}
+MetricsTop Evaluation: {'Acc_2': 0.4154, 'F1_score': 0.4168, 'Acc_7': 0.1863, 'MAE': 1.7175}
+MetricsTop Evaluation: {'Acc_2': 0.4506, 'F1_score': 0.4538, 'Acc_7': 0.1487, 'MAE': 1.8126}
+    [Backward] Loss Calc: 0.0799s, Backward Prop: 0.0407s
+  [Model Opt] forward: 0.0772s, zero_grad: 0.0003s, backward: 0.1207s, step: 0.0026s
+    [Backward] Loss Calc: 0.0512s, Backward Prop: 0.0341s
+  [Model Opt] forward: 0.1561s, zero_grad: 0.0003s, backward: 0.0855s, step: 0.0024s
+    [Backward] Loss Calc: 0.1014s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.1157s, zero_grad: 0.0003s, backward: 0.1544s, step: 0.0026s
+    [Backward] Loss Calc: 0.0169s, Backward Prop: 0.0282s
+  [Model Opt] forward: 0.0281s, zero_grad: 0.0003s, backward: 0.0451s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4362, 'F1_score': 0.4263, 'Acc_7': 0.5828, 'MAE': 0.8496}
+MetricsTop Evaluation: {'Acc_2': 0.4153, 'F1_score': 0.4167, 'Acc_7': 0.1869, 'MAE': 1.717}
+MetricsTop Evaluation: {'Acc_2': 0.4503, 'F1_score': 0.4535, 'Acc_7': 0.1494, 'MAE': 1.8118}
+    [Backward] Loss Calc: 0.1073s, Backward Prop: 0.0543s
+  [Model Opt] forward: 0.2065s, zero_grad: 0.0004s, backward: 0.1617s, step: 0.0027s
+    [Backward] Loss Calc: 0.0514s, Backward Prop: 0.0338s
+  [Model Opt] forward: 0.0572s, zero_grad: 0.0003s, backward: 0.0852s, step: 0.0025s
+    [Backward] Loss Calc: 0.0762s, Backward Prop: 0.0402s
+  [Model Opt] forward: 0.0857s, zero_grad: 0.0003s, backward: 0.1164s, step: 0.0026s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0235s
+  [Model Opt] forward: 0.0243s, zero_grad: 0.0003s, backward: 0.0401s, step: 0.0023s
+MetricsTop Evaluation: {'Acc_2': 0.4314, 'F1_score': 0.4263, 'Acc_7': 0.6119, 'MAE': 0.8216}
+MetricsTop Evaluation: {'Acc_2': 0.4154, 'F1_score': 0.4168, 'Acc_7': 0.1863, 'MAE': 1.7167}
+MetricsTop Evaluation: {'Acc_2': 0.451, 'F1_score': 0.4542, 'Acc_7': 0.1498, 'MAE': 1.8113}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0370s
+  [Model Opt] forward: 0.0752s, zero_grad: 0.0003s, backward: 0.1076s, step: 0.0022s
+    [Backward] Loss Calc: 0.1015s, Backward Prop: 0.0504s
+  [Model Opt] forward: 0.1865s, zero_grad: 0.0003s, backward: 0.1519s, step: 0.0031s
+    [Backward] Loss Calc: 0.0511s, Backward Prop: 0.0320s
+  [Model Opt] forward: 0.0626s, zero_grad: 0.0002s, backward: 0.0832s, step: 0.0022s
+    [Backward] Loss Calc: 0.0164s, Backward Prop: 0.0241s
+  [Model Opt] forward: 0.0278s, zero_grad: 0.0002s, backward: 0.0405s, step: 0.0020s
+MetricsTop Evaluation: {'Acc_2': 0.4549, 'F1_score': 0.4536, 'Acc_7': 0.5845, 'MAE': 0.9028}
+MetricsTop Evaluation: {'Acc_2': 0.4154, 'F1_score': 0.4168, 'Acc_7': 0.1857, 'MAE': 1.716}
+MetricsTop Evaluation: {'Acc_2': 0.4514, 'F1_score': 0.4546, 'Acc_7': 0.1494, 'MAE': 1.8109}
+    [Backward] Loss Calc: 0.0806s, Backward Prop: 0.0387s
+  [Model Opt] forward: 0.0881s, zero_grad: 0.0003s, backward: 0.1194s, step: 0.0021s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0505s
+  [Model Opt] forward: 0.1743s, zero_grad: 0.0003s, backward: 0.1521s, step: 0.0020s
+    [Backward] Loss Calc: 0.0670s, Backward Prop: 0.0367s
+  [Model Opt] forward: 0.0745s, zero_grad: 0.0002s, backward: 0.1037s, step: 0.0023s
+    [Backward] Loss Calc: 0.0165s, Backward Prop: 0.0240s
+  [Model Opt] forward: 0.0277s, zero_grad: 0.0002s, backward: 0.0405s, step: 0.0019s
+MetricsTop Evaluation: {'Acc_2': 0.4582, 'F1_score': 0.4518, 'Acc_7': 0.5829, 'MAE': 0.8549}
+MetricsTop Evaluation: {'Acc_2': 0.4154, 'F1_score': 0.4168, 'Acc_7': 0.1857, 'MAE': 1.7153}
+MetricsTop Evaluation: {'Acc_2': 0.4525, 'F1_score': 0.4557, 'Acc_7': 0.1492, 'MAE': 1.8108}
+    [Backward] Loss Calc: 0.0692s, Backward Prop: 0.0336s
+  [Model Opt] forward: 0.0696s, zero_grad: 0.0003s, backward: 0.1028s, step: 0.0022s
+    [Backward] Loss Calc: 0.0932s, Backward Prop: 0.0454s
+  [Model Opt] forward: 0.1604s, zero_grad: 0.0003s, backward: 0.1386s, step: 0.0022s
+    [Backward] Loss Calc: 0.1017s, Backward Prop: 0.0502s
+  [Model Opt] forward: 0.1099s, zero_grad: 0.0002s, backward: 0.1518s, step: 0.0021s
+    [Backward] Loss Calc: 0.0256s, Backward Prop: 0.0318s
+  [Model Opt] forward: 0.0363s, zero_grad: 0.0002s, backward: 0.0574s, step: 0.0021s
+MetricsTop Evaluation: {'Acc_2': 0.4175, 'F1_score': 0.4162, 'Acc_7': 0.5961, 'MAE': 0.8748}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4175, 'Acc_7': 0.1863, 'MAE': 1.7146}
+MetricsTop Evaluation: {'Acc_2': 0.4523, 'F1_score': 0.4554, 'Acc_7': 0.1498, 'MAE': 1.8106}
+    [Backward] Loss Calc: 0.1076s, Backward Prop: 0.0541s
+  [Model Opt] forward: 0.1995s, zero_grad: 0.0003s, backward: 0.1618s, step: 0.0027s
+    [Backward] Loss Calc: 0.0513s, Backward Prop: 0.0343s
+  [Model Opt] forward: 0.0636s, zero_grad: 0.0003s, backward: 0.0856s, step: 0.0024s
+    [Backward] Loss Calc: 0.0761s, Backward Prop: 0.0403s
+  [Model Opt] forward: 0.0840s, zero_grad: 0.0003s, backward: 0.1164s, step: 0.0025s
+    [Backward] Loss Calc: 0.0165s, Backward Prop: 0.0230s
+Epoch 49, Iter 3: Data Load Time: 0.0113s, Model Process Time: 0.0672s
+Epoch 49 finished in 0.9010 seconds.
+saving the model at the end of epoch 49, iters 196
+End of training epoch 49 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000007
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 49 / 60 acc 0.4160 uar 0.4303 f1 0.4176 (Eval Time: 82.8398 s)
+
+[[ 68261  79215]
+ [132739  87627]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 49 acc 0.4517 uar 0.4553 f1 0.4548 (Eval Time: 729.7696 s)
+Epoch 50, Iter 0: Data Load Time: 0.0251s, Model Process Time: 0.2810s
+Epoch 50, Iter 1: Data Load Time: 0.0279s, Model Process Time: 0.2685s
+Epoch 50, Iter 2: Data Load Time: 0.0237s, Model Process Time: 0.2123s
+Cur epoch 50 loss regression:5.1496 mse:1074.0603 cycle:235783.1250 gcnet_recon:57.1092
+Epoch 50, Iter 3: Data Load Time: 0.0111s, Model Process Time: 0.0725s
+Epoch 50 finished in 0.9242 seconds.
+saving the model at the end of epoch 50, iters 200
+End of training epoch 50 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000006
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 50 / 60 acc 0.4160 uar 0.4303 f1 0.4176 (Eval Time: 86.2940 s)
+
+[[ 68261  79215]
+ [132736  87630]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 50 acc 0.4527 uar 0.4565 f1 0.4558 (Eval Time: 734.9953 s)
+Epoch 51, Iter 0: Data Load Time: 0.0209s, Model Process Time: 0.1939s
+Epoch 51, Iter 1: Data Load Time: 0.0282s, Model Process Time: 0.2954s
+Epoch 51, Iter 2: Data Load Time: 0.0335s, Model Process Time: 0.2797s
+Epoch 51, Iter 3: Data Load Time: 0.0138s, Model Process Time: 0.0860s
+Epoch 51 finished in 0.9520 seconds.
+saving the model at the end of epoch 51, iters 204
+End of training epoch 51 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000006
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 51 / 60 acc 0.4160 uar 0.4303 f1 0.4176 (Eval Time: 87.0843 s)
+
+[[ 68263  79213]
+ [132738  87628]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 51 acc 0.4525 uar 0.4561 f1 0.4556 (Eval Time: 745.6397 s)
+Epoch 52, Iter 0: Data Load Time: 0.0190s, Model Process Time: 0.1903s
+Epoch 52, Iter 1: Data Load Time: 0.0289s, Model Process Time: 0.3369s
+Epoch 52, Iter 2: Data Load Time: 0.0333s, Model Process Time: 0.2784s
+Epoch 52, Iter 3: Data Load Time: 0.0143s, Model Process Time: 0.0767s
+Epoch 52 finished in 0.9784 seconds.
+saving the model at the end of epoch 52, iters 208
+End of training epoch 52 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000005
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 52 / 60 acc 0.4160 uar 0.4303 f1 0.4176 (Eval Time: 84.2387 s)
+
+[[ 68263  79213]
+ [132738  87628]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 52 acc 0.4521 uar 0.4557 f1 0.4552 (Eval Time: 735.3569 s)
+Epoch 53, Iter 0: Data Load Time: 0.0211s, Model Process Time: 0.2167s
+Cur epoch 53 loss regression:7.6758 mse:760.3898 cycle:172197.8125 gcnet_recon:78.6929
+Epoch 53, Iter 1: Data Load Time: 0.0292s, Model Process Time: 0.3386s
+Epoch 53, Iter 2: Data Load Time: 0.0296s, Model Process Time: 0.2685s
+Epoch 53, Iter 3: Data Load Time: 0.0120s, Model Process Time: 0.0783s
+Epoch 53 finished in 1.0065 seconds.
+saving the model at the end of epoch 53, iters 212
+End of training epoch 53 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000005
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 53 / 60 acc 0.4154 uar 0.4297 f1 0.4169 (Eval Time: 83.8900 s)
+
+[[ 68263  79213]
+ [132967  87399]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 53 acc 0.4521 uar 0.4560 f1 0.4552 (Eval Time: 727.8308 s)
+Epoch 54, Iter 0: Data Load Time: 0.0221s, Model Process Time: 0.2546s
+Epoch 54, Iter 1: Data Load Time: 0.0271s, Model Process Time: 0.2812s
+Epoch 54, Iter 2: Data Load Time: 0.0209s, Model Process Time: 0.2079s
+Epoch 54, Iter 3: Data Load Time: 0.0113s, Model Process Time: 0.1326s
+Epoch 54 finished in 0.9583 seconds.
+saving the model at the end of epoch 54, iters 216
+End of training epoch 54 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000004
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 54 / 60 acc 0.4160 uar 0.4297 f1 0.4176 (Eval Time: 85.6327 s)
+
+[[ 68263  79213]
+ [132966  87400]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 54 acc 0.4523 uar 0.4563 f1 0.4554 (Eval Time: 744.4424 s)
+Epoch 55, Iter 0: Data Load Time: 0.0203s, Model Process Time: 0.1964s
+Epoch 55, Iter 1: Data Load Time: 0.0200s, Model Process Time: 0.1518s
+Epoch 55, Iter 2: Data Load Time: 0.0306s, Model Process Time: 0.3722s
+Cur epoch 55 loss regression:10.9839 mse:1448.5571 cycle:330654.4375 gcnet_recon:8.0985
+Epoch 55, Iter 3: Data Load Time: 0.0126s, Model Process Time: 0.1035s
+Epoch 55 finished in 0.9112 seconds.
+saving the model at the end of epoch 55, iters 220
+End of training epoch 55 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000003
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 55 / 60 acc 0.4174 uar 0.4308 f1 0.4190 (Eval Time: 85.2986 s)
+
+[[ 68263  79213]
+ [132507  87859]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 55 acc 0.4523 uar 0.4563 f1 0.4554 (Eval Time: 738.6212 s)
+Epoch 56, Iter 0: Data Load Time: 0.0225s, Model Process Time: 0.2196s
+Epoch 56, Iter 1: Data Load Time: 0.0317s, Model Process Time: 0.3391s
+Epoch 56, Iter 2: Data Load Time: 0.0314s, Model Process Time: 0.2740s
+Epoch 56, Iter 3: Data Load Time: 0.0134s, Model Process Time: 0.0676s
+Epoch 56 finished in 1.0000 seconds.
+saving the model at the end of epoch 56, iters 224
+End of training epoch 56 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000003
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 56 / 60 acc 0.4180 uar 0.4316 f1 0.4197 (Eval Time: 83.9098 s)
+
+[[ 68491  78985]
+ [132507  87859]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 56 acc 0.4525 uar 0.4564 f1 0.4556 (Eval Time: 721.3454 s)
+Epoch 57, Iter 0: Data Load Time: 0.0251s, Model Process Time: 0.3756s
+Epoch 57, Iter 1: Data Load Time: 0.0262s, Model Process Time: 0.1887s
+Epoch 57, Iter 2: Data Load Time: 0.0236s, Model Process Time: 0.2490s
+Epoch 57, Iter 3: Data Load Time: 0.0120s, Model Process Time: 0.0688s
+Epoch 57 finished in 0.9696 seconds.
+saving the model at the end of epoch 57, iters 228
+End of training epoch 57 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000002
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 57 / 60 acc 0.4180 uar 0.4316 f1 0.4197 (Eval Time: 84.2084 s)
+
+[[ 68491  78985]
+ [132504  87862]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 57 acc 0.4527 uar 0.4566 f1 0.4558 (Eval Time: 721.9547 s)
+Epoch 58, Iter 0: Data Load Time: 0.0186s, Model Process Time: 0.1913s
+Cur epoch 58 loss regression:5.9603 mse:646.2715 cycle:148288.2969 gcnet_recon:32.6476
+Epoch 58, Iter 1: Data Load Time: 0.0276s, Model Process Time: 0.2741s
+Epoch 58, Iter 2: Data Load Time: 0.0242s, Model Process Time: 0.2832s
+Epoch 58, Iter 3: Data Load Time: 0.0110s, Model Process Time: 0.0859s
+Epoch 58 finished in 0.9264 seconds.
+saving the model at the end of epoch 58, iters 232
+End of training epoch 58 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000001
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 58 / 60 acc 0.4187 uar 0.4321 f1 0.4204 (Eval Time: 84.7494 s)
+
+[[ 68491  78985]
+ [132276  88090]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 58 acc 0.4527 uar 0.4566 f1 0.4558 (Eval Time: 738.0174 s)
+Epoch 59, Iter 0: Data Load Time: 0.0261s, Model Process Time: 0.3749s
+  [Model Opt] forward: 0.0239s, zero_grad: 0.0003s, backward: 0.0395s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.437, 'F1_score': 0.4363, 'Acc_7': 0.608, 'MAE': 0.8436}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4176, 'Acc_7': 0.1857, 'MAE': 1.714}
+MetricsTop Evaluation: {'Acc_2': 0.4517, 'F1_score': 0.4548, 'Acc_7': 0.1502, 'MAE': 1.81}
+    [Backward] Loss Calc: 0.1053s, Backward Prop: 0.0533s
+  [Model Opt] forward: 0.1089s, zero_grad: 0.0003s, backward: 0.1586s, step: 0.0026s
+    [Backward] Loss Calc: 0.0658s, Backward Prop: 0.0354s
+  [Model Opt] forward: 0.1592s, zero_grad: 0.0003s, backward: 0.1013s, step: 0.0024s
+    [Backward] Loss Calc: 0.0762s, Backward Prop: 0.0403s
+  [Model Opt] forward: 0.0858s, zero_grad: 0.0003s, backward: 0.1165s, step: 0.0026s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0236s
+  [Model Opt] forward: 0.0274s, zero_grad: 0.0003s, backward: 0.0402s, step: 0.0035s
+MetricsTop Evaluation: {'Acc_2': 0.4744, 'F1_score': 0.4744, 'Acc_7': 0.6136, 'MAE': 0.8235}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4176, 'Acc_7': 0.1845, 'MAE': 1.7135}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.1504, 'MAE': 1.8095}
+    [Backward] Loss Calc: 0.0706s, Backward Prop: 0.0395s
+  [Model Opt] forward: 0.0748s, zero_grad: 0.0003s, backward: 0.1100s, step: 0.0025s
+    [Backward] Loss Calc: 0.0763s, Backward Prop: 0.0407s
+  [Model Opt] forward: 0.1684s, zero_grad: 0.0003s, backward: 0.1170s, step: 0.0025s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0530s
+  [Model Opt] forward: 0.1117s, zero_grad: 0.0003s, backward: 0.1547s, step: 0.0027s
+    [Backward] Loss Calc: 0.0177s, Backward Prop: 0.0322s
+  [Model Opt] forward: 0.0316s, zero_grad: 0.0003s, backward: 0.0500s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4175, 'F1_score': 0.4173, 'Acc_7': 0.5987, 'MAE': 0.8641}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4176, 'Acc_7': 0.1857, 'MAE': 1.7133}
+MetricsTop Evaluation: {'Acc_2': 0.4525, 'F1_score': 0.4556, 'Acc_7': 0.1504, 'MAE': 1.8088}
+    [Backward] Loss Calc: 0.0701s, Backward Prop: 0.0387s
+  [Model Opt] forward: 0.0720s, zero_grad: 0.0003s, backward: 0.1088s, step: 0.0025s
+    [Backward] Loss Calc: 0.0933s, Backward Prop: 0.0478s
+  [Model Opt] forward: 0.1839s, zero_grad: 0.0003s, backward: 0.1412s, step: 0.0024s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0529s
+  [Model Opt] forward: 0.1095s, zero_grad: 0.0003s, backward: 0.1545s, step: 0.0038s
+    [Backward] Loss Calc: 0.0170s, Backward Prop: 0.0260s
+  [Model Opt] forward: 0.0296s, zero_grad: 0.0003s, backward: 0.0430s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.407, 'F1_score': 0.4029, 'Acc_7': 0.5953, 'MAE': 0.8776}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4176, 'Acc_7': 0.1863, 'MAE': 1.7129}
+MetricsTop Evaluation: {'Acc_2': 0.4521, 'F1_score': 0.4552, 'Acc_7': 0.151, 'MAE': 1.8087}
+    [Backward] Loss Calc: 0.0805s, Backward Prop: 0.0415s
+  [Model Opt] forward: 0.0844s, zero_grad: 0.0003s, backward: 0.1220s, step: 0.0024s
+    [Backward] Loss Calc: 0.0932s, Backward Prop: 0.0476s
+  [Model Opt] forward: 0.1857s, zero_grad: 0.0003s, backward: 0.1410s, step: 0.0024s
+    [Backward] Loss Calc: 0.1016s, Backward Prop: 0.0528s
+  [Model Opt] forward: 0.1008s, zero_grad: 0.0003s, backward: 0.1545s, step: 0.0026s
+    [Backward] Loss Calc: 0.0171s, Backward Prop: 0.0260s
+  [Model Opt] forward: 0.0297s, zero_grad: 0.0003s, backward: 0.0431s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4119, 'F1_score': 0.4127, 'Acc_7': 0.5251, 'MAE': 1.0285}
+MetricsTop Evaluation: {'Acc_2': 0.4154, 'F1_score': 0.4169, 'Acc_7': 0.187, 'MAE': 1.7126}
+MetricsTop Evaluation: {'Acc_2': 0.4521, 'F1_score': 0.4552, 'Acc_7': 0.1502, 'MAE': 1.8086}
+    [Backward] Loss Calc: 0.0987s, Backward Prop: 0.0487s
+  [Model Opt] forward: 0.0949s, zero_grad: 0.0003s, backward: 0.1474s, step: 0.0027s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0385s
+  [Model Opt] forward: 0.1660s, zero_grad: 0.0003s, backward: 0.1056s, step: 0.0026s
+    [Backward] Loss Calc: 0.0762s, Backward Prop: 0.0408s
+  [Model Opt] forward: 0.0807s, zero_grad: 0.0003s, backward: 0.1170s, step: 0.0025s
+    [Backward] Loss Calc: 0.0328s, Backward Prop: 0.0424s
+  [Model Opt] forward: 0.0517s, zero_grad: 0.0003s, backward: 0.0752s, step: 0.0027s
+MetricsTop Evaluation: {'Acc_2': 0.4314, 'F1_score': 0.4316, 'Acc_7': 0.5836, 'MAE': 0.8975}
+MetricsTop Evaluation: {'Acc_2': 0.416, 'F1_score': 0.4176, 'Acc_7': 0.187, 'MAE': 1.7123}
+MetricsTop Evaluation: {'Acc_2': 0.4523, 'F1_score': 0.4554, 'Acc_7': 0.1502, 'MAE': 1.8085}
+    [Backward] Loss Calc: 0.0709s, Backward Prop: 0.0397s
+  [Model Opt] forward: 0.0761s, zero_grad: 0.0003s, backward: 0.1107s, step: 0.0025s
+    [Backward] Loss Calc: 0.0529s, Backward Prop: 0.0330s
+  [Model Opt] forward: 0.0568s, zero_grad: 0.0003s, backward: 0.0859s, step: 0.0036s
+    [Backward] Loss Calc: 0.1014s, Backward Prop: 0.0535s
+  [Model Opt] forward: 0.2038s, zero_grad: 0.0003s, backward: 0.1549s, step: 0.0026s
+    [Backward] Loss Calc: 0.0260s, Backward Prop: 0.0325s
+  [Model Opt] forward: 0.0393s, zero_grad: 0.0003s, backward: 0.0587s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.3891, 'F1_score': 0.3854, 'Acc_7': 0.557, 'MAE': 0.9205}
+MetricsTop Evaluation: {'Acc_2': 0.4174, 'F1_score': 0.419, 'Acc_7': 0.1876, 'MAE': 1.7121}
+MetricsTop Evaluation: {'Acc_2': 0.4523, 'F1_score': 0.4554, 'Acc_7': 0.1504, 'MAE': 1.8082}
+    [Backward] Loss Calc: 0.0802s, Backward Prop: 0.0409s
+  [Model Opt] forward: 0.0873s, zero_grad: 0.0003s, backward: 0.1211s, step: 0.0037s
+    [Backward] Loss Calc: 0.0934s, Backward Prop: 0.0479s
+  [Model Opt] forward: 0.1857s, zero_grad: 0.0003s, backward: 0.1414s, step: 0.0026s
+    [Backward] Loss Calc: 0.1019s, Backward Prop: 0.0527s
+  [Model Opt] forward: 0.1052s, zero_grad: 0.0003s, backward: 0.1547s, step: 0.0035s
+    [Backward] Loss Calc: 0.0168s, Backward Prop: 0.0233s
+  [Model Opt] forward: 0.0237s, zero_grad: 0.0003s, backward: 0.0401s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.424, 'F1_score': 0.4188, 'Acc_7': 0.5997, 'MAE': 0.858}
+MetricsTop Evaluation: {'Acc_2': 0.418, 'F1_score': 0.4197, 'Acc_7': 0.1876, 'MAE': 1.7119}
+MetricsTop Evaluation: {'Acc_2': 0.4525, 'F1_score': 0.4556, 'Acc_7': 0.1502, 'MAE': 1.8079}
+    [Backward] Loss Calc: 0.1073s, Backward Prop: 0.0538s
+  [Model Opt] forward: 0.2009s, zero_grad: 0.0004s, backward: 0.1612s, step: 0.0026s
+    [Backward] Loss Calc: 0.0671s, Backward Prop: 0.0385s
+  [Model Opt] forward: 0.0739s, zero_grad: 0.0003s, backward: 0.1056s, step: 0.0025s
+    [Backward] Loss Calc: 0.0932s, Backward Prop: 0.0475s
+  [Model Opt] forward: 0.0949s, zero_grad: 0.0002s, backward: 0.1407s, step: 0.0038s
+    [Backward] Loss Calc: 0.0166s, Backward Prop: 0.0231s
+  [Model Opt] forward: 0.0254s, zero_grad: 0.0003s, backward: 0.0398s, step: 0.0024s
+MetricsTop Evaluation: {'Acc_2': 0.4224, 'F1_score': 0.4183, 'Acc_7': 0.5723, 'MAE': 0.9221}
+MetricsTop Evaluation: {'Acc_2': 0.418, 'F1_score': 0.4197, 'Acc_7': 0.1869, 'MAE': 1.7117}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.15, 'MAE': 1.8076}
+    [Backward] Loss Calc: 0.0705s, Backward Prop: 0.0369s
+  [Model Opt] forward: 0.0740s, zero_grad: 0.0003s, backward: 0.1074s, step: 0.0032s
+    [Backward] Loss Calc: 0.0764s, Backward Prop: 0.0386s
+  [Model Opt] forward: 0.1500s, zero_grad: 0.0003s, backward: 0.1150s, step: 0.0023s
+    [Backward] Loss Calc: 0.1018s, Backward Prop: 0.0524s
+  [Model Opt] forward: 0.1154s, zero_grad: 0.0003s, backward: 0.1543s, step: 0.0027s
+    [Backward] Loss Calc: 0.0177s, Backward Prop: 0.0301s
+  [Model Opt] forward: 0.0312s, zero_grad: 0.0003s, backward: 0.0478s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.4135, 'F1_score': 0.4142, 'Acc_7': 0.6001, 'MAE': 0.9295}
+MetricsTop Evaluation: {'Acc_2': 0.4187, 'F1_score': 0.4204, 'Acc_7': 0.1869, 'MAE': 1.7116}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.15, 'MAE': 1.8075}
+    [Backward] Loss Calc: 0.1075s, Backward Prop: 0.0538s
+  [Model Opt] forward: 0.2000s, zero_grad: 0.0003s, backward: 0.1613s, step: 0.0027s
+Epoch 59, Iter 1: Data Load Time: 0.0262s, Model Process Time: 0.1813s
+Epoch 59, Iter 2: Data Load Time: 0.0203s, Model Process Time: 0.2049s
+Epoch 59, Iter 3: Data Load Time: 0.0119s, Model Process Time: 0.1248s
+Epoch 59 finished in 0.9709 seconds.
+saving the model at the end of epoch 59, iters 236
+End of training epoch 59 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000001
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 59 / 60 acc 0.4187 uar 0.4321 f1 0.4204 (Eval Time: 86.3624 s)
+
+[[ 68489  78987]
+ [132276  88090]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 59 acc 0.4527 uar 0.4567 f1 0.4558 (Eval Time: 752.8140 s)
+Epoch 60, Iter 0: Data Load Time: 0.0188s, Model Process Time: 0.1570s
+Epoch 60, Iter 1: Data Load Time: 0.0276s, Model Process Time: 0.3382s
+Epoch 60, Iter 2: Data Load Time: 0.0330s, Model Process Time: 0.2755s
+Cur epoch 60 loss regression:6.1247 mse:1260.6073 cycle:288570.5312 gcnet_recon:63.3656
+Epoch 60, Iter 3: Data Load Time: 0.0126s, Model Process Time: 0.0812s
+Epoch 60 finished in 0.9472 seconds.
+saving the model at the end of epoch 60, iters 240
+End of training epoch 60 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 60 / 60 acc 0.4187 uar 0.4321 f1 0.4204 (Eval Time: 84.9969 s)
+
+[[ 68489  78987]
+ [132276  88090]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 60 acc 0.4527 uar 0.4567 f1 0.4558 (Eval Time: 728.1588 s)
+Best eval epoch 60 found with uar 0.456687
+Loading best model found on val set: epoch-60
+/hdata/chae/MMIN-GCNet/models/base_model.py:190: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(load_path, map_location=self.device)
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Final Validation eval finished (Eval Time: 86.9906 s)
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result acc 0.4527 uar 0.4567 f1 0.4558 (Eval Time: 750.3695 s)
+    [Backward] Loss Calc: 0.0658s, Backward Prop: 0.0351s
+  [Model Opt] forward: 0.0723s, zero_grad: 0.0003s, backward: 0.1013s, step: 0.0020s
+    [Backward] Loss Calc: 0.0763s, Backward Prop: 0.0401s
+  [Model Opt] forward: 0.0785s, zero_grad: 0.0003s, backward: 0.1164s, step: 0.0024s
+    [Backward] Loss Calc: 0.0323s, Backward Prop: 0.0376s
+  [Model Opt] forward: 0.0496s, zero_grad: 0.0003s, backward: 0.0700s, step: 0.0026s
+MetricsTop Evaluation: {'Acc_2': 0.42, 'F1_score': 0.4172, 'Acc_7': 0.5801, 'MAE': 0.9019}
+MetricsTop Evaluation: {'Acc_2': 0.4187, 'F1_score': 0.4204, 'Acc_7': 0.1869, 'MAE': 1.7115}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.15, 'MAE': 1.8075}
+    [Backward] Loss Calc: 0.0537s, Backward Prop: 0.0339s
+  [Model Opt] forward: 0.0615s, zero_grad: 0.0003s, backward: 0.0876s, step: 0.0025s
+    [Backward] Loss Calc: 0.0932s, Backward Prop: 0.0476s
+  [Model Opt] forward: 0.1855s, zero_grad: 0.0003s, backward: 0.1408s, step: 0.0026s
+    [Backward] Loss Calc: 0.1018s, Backward Prop: 0.0526s
+  [Model Opt] forward: 0.1079s, zero_grad: 0.0003s, backward: 0.1546s, step: 0.0024s
+    [Backward] Loss Calc: 0.0174s, Backward Prop: 0.0273s
+  [Model Opt] forward: 0.0313s, zero_grad: 0.0003s, backward: 0.0447s, step: 0.0025s
+MetricsTop Evaluation: {'Acc_2': 0.437, 'F1_score': 0.4376, 'Acc_7': 0.5993, 'MAE': 0.868}
+MetricsTop Evaluation: {'Acc_2': 0.4187, 'F1_score': 0.4204, 'Acc_7': 0.1869, 'MAE': 1.7115}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.15, 'MAE': 1.8075}
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_A.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_V.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_L.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_C.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_AE.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_AE_cycle.pth
+loading the model from ./checkpoints/mmin_gcnet_run9/1/60_net_gcnet.pth
+MetricsTop Evaluation: {'Acc_2': 0.4187, 'F1_score': 0.4204, 'Acc_7': 0.1869, 'MAE': 1.7115}
+MetricsTop Evaluation: {'Acc_2': 0.4527, 'F1_score': 0.4558, 'Acc_7': 0.15, 'MAE': 1.8075}

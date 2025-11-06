@@ -1,0 +1,1 @@
+nohup scripts/CAP_mmin.sh 999 0 > mmin_gcnet999.txt

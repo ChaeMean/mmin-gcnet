@@ -1,0 +1,1436 @@
+
+-------------------------------------------------------------------------------------
+Execute command: python3 train_miss.py --dataset_mode=multimodal --model=mmin --log_dir=./logs --checkpoints_dir=./checkpoints --gpu_ids=0 --A_type=covarep --input_dim_a=5 --norm_method=trn --embd_size_a=128 --embd_method_a=maxpool --V_type=facet --input_dim_v=20 --embd_size_v=128  --embd_method_v=maxpool --L_type=bert --input_dim_l=768 --embd_size_l=128 --pretrained_path='checkpoints/mosi_utt_fusion_AVL_run2' --ce_weight=1.0 --mse_weight=4.0 --cycle_weight=2.0 --output_dim=1 --cls_layers=128,128 --dropout_rate=0.5 --AE_layers=256,128,64 --n_blocks=5 --corpus=MOSI --output_dim=1 --cls_layers=128,128 --dropout_rate=0.5 --niter=30 --niter_decay=30 --verbose --print_freq=10 --in_mem --batch_size=16 --lr=2e-4 --run_idx=98 --weight_decay=1e-5 --name=mmin_gcnet --suffix=run{run_idx} --has_test --hidden=128 --graph_hidden=128 --time_attn --use_conversation_loader --base_model=LSTM --cvNo=1
+-------------------------------------------------------------------------------------
+
+The number of training samples = 4
+Expr Name: mmin_gcnet_run98
+----------------- Options ---------------
+                AE_layers: 256,128,64                    	[default: 128,64,32]
+                   A_type: covarep                       	[default: None]
+                   L_type: bert                          	[default: None]
+                   V_type: facet                         	[default: None]
+               base_model: LSTM                          
+               batch_size: 16                            	[default: 128]
+                    beta1: 0.5                           
+                       bn: False                         
+                ce_weight: 1.0                           
+          checkpoints_dir: ./checkpoints                 
+               cls_layers: 128,128                       
+           continue_train: False                         
+              corpus_name: MOSI                          	[default: IEMOCAP]
+           cuda_benchmark: False                         
+                     cvNo: 1                             	[default: None]
+             cycle_weight: 2.0                           	[default: 1.0]
+             dataset_mode: multimodal                    
+             dropout_rate: 0.5                           	[default: 0.3]
+            embd_method_a: maxpool                       
+            embd_method_v: maxpool                       
+              embd_size_a: 128                           
+              embd_size_l: 128                           
+              embd_size_v: 128                           
+                    epoch: latest                        
+              epoch_count: 1                             
+                  gpu_ids: 0                             
+             graph_hidden: 128                           
+                 has_test: True                          	[default: False]
+                   hidden: 128                           
+                   in_mem: True                          	[default: False]
+                init_gain: 0.012                         
+                init_type: kaiming                       
+              input_dim_a: 5                             	[default: 130]
+              input_dim_l: 768                           	[default: 1024]
+              input_dim_v: 20                            	[default: 384]
+                  isTrain: True                          	[default: None]
+                  log_dir: ./logs                        
+                       lr: 0.0002                        
+           lr_decay_iters: 50                            
+                lr_policy: linear                        
+         max_dataset_size: inf                           
+                    model: mmin                          
+               mse_weight: 4.0                           	[default: 1.0]
+                 n_blocks: 5                             	[default: 3]
+               n_speakers: 1                             
+                     name: mmin_gcnet_run98              	[default: None]
+                    niter: 30                            	[default: 20]
+              niter_decay: 30                            	[default: 80]
+                  no_cuda: False                         
+                     norm: instance                      
+              norm_method: trn                           	[default: None]
+              num_threads: 0                             
+               output_dim: 1                             	[default: None]
+                    phase: train                         
+          pretrained_path: checkpoints/mosi_utt_fusion_AVL_run2	[default: None]
+               print_freq: 10                            	[default: 100]
+                  run_idx: 98                            	[default: 1]
+          save_epoch_freq: 1                             
+           serial_batches: False                         
+             share_weight: False                         
+                   suffix: run{run_idx}                  	[default: ]
+                time_attn: True                          	[default: False]
+  use_conversation_loader: True                          	[default: False]
+                  verbose: True                          	[default: False]
+             weight_decay: 1e-05                         	[default: 0.0]
+                  windowf: 6                             
+                  windowp: 6                             
+----------------- End -------------------
+==> SUCCESS: Directly creating CONVERSATION Dataloader in train_miss.py.
+==> Conversation Dataloader init: [trn] Loaded 52 conversations.
+==> Conversation Dataloader init: [val] Loaded 10 conversations.
+==> Conversation Dataloader init: [tst] Loaded 31 conversations.
+Init parameter from checkpoints/mosi_utt_fusion_AVL_run2
+loading the model from checkpoints/mosi_utt_fusion_AVL_run2/1/20_net_C.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run2/1/20_net_A.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run2/1/20_net_L.pth
+loading the model from checkpoints/mosi_utt_fusion_AVL_run2/1/20_net_V.pth
+model [MMINModel] was created
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+initialize network with kaiming
+---------- Networks initialized -------------
+DataParallel(
+  (module): LSTMEncoder(
+    (rnn): LSTM(5, 128, batch_first=True)
+  )
+)
+[Network A] Total number of parameters : 0.069 M
+DataParallel(
+  (module): LSTMEncoder(
+    (rnn): LSTM(20, 128, batch_first=True)
+  )
+)
+[Network V] Total number of parameters : 0.077 M
+DataParallel(
+  (module): TextCNN(
+    (conv1): Conv2d(1, 128, kernel_size=(3, 768), stride=(1, 1))
+    (conv2): Conv2d(1, 128, kernel_size=(4, 768), stride=(1, 1))
+    (conv3): Conv2d(1, 128, kernel_size=(5, 768), stride=(1, 1))
+    (dropout): Dropout(p=0.5, inplace=False)
+    (embd): Linear(in_features=384, out_features=128, bias=True)
+  )
+)
+[Network L] Total number of parameters : 1.229 M
+DataParallel(
+  (module): Linear(in_features=704, out_features=1, bias=True)
+)
+[Network C] Total number of parameters : 0.001 M
+/hdata/chae/MMIN-GCNet/models/base_model.py:213: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(load_path, map_location=self.device)
+saving the model at the end of epoch 1, iters 4
+End of training epoch 1 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 1 / 60 acc 0.4332 uar 0.5026 f1 0.2831
+
+[[144728   2748]
+ [215099   5267]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 1 acc 0.5834 uar 0.5077 f1 0.4439
+
+[[1804866   15092]
+ [1441036   34984]]
+saving the model at the end of epoch 2, iters 8
+End of training epoch 2 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 2 / 60 acc 0.6508 uar 0.6056 f1 0.6149
+
+[[ 46941 100535]
+ [ 23618 196748]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 2 acc 0.5701 uar 0.6041 f1 0.5467
+
+[[ 637974 1181984]
+ [ 210160 1265860]]
+Cur epoch 3 loss cls_loss:1.1755
+saving the model at the end of epoch 3, iters 12
+End of training epoch 3 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+DataParallel(
+  (module): ResidualAE(
+    (transition): Sequential(
+      (0): Linear(in_features=384, out_features=384, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=384, out_features=384, bias=True)
+    )
+    (encoder_0): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_0): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_1): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_1): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_2): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_2): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_3): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_3): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_4): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_4): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+  )
+)
+[Network AE] Total number of parameters : 1.694 M
+DataParallel(
+  (module): ResidualAE(
+    (transition): Sequential(
+      (0): Linear(in_features=384, out_features=384, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=384, out_features=384, bias=True)
+    )
+    (encoder_0): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_0): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_1): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_1): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_2): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_2): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_3): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_3): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+    (encoder_4): Sequential(
+      (0): Linear(in_features=384, out_features=256, bias=True)
+      (1): LeakyReLU(negative_slope=0.01)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): LeakyReLU(negative_slope=0.01)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+    )
+    (decoder_4): Sequential(
+      (0): Linear(in_features=64, out_features=128, bias=True)
+      (1): ReLU()
+      (2): Linear(in_features=128, out_features=256, bias=True)
+      (3): ReLU()
+      (4): Linear(in_features=256, out_features=384, bias=True)
+    )
+  )
+)
+[Network AE_cycle] Total number of parameters : 1.694 M
+DataParallel(
+  (module): GraphModel(
+    (lstm): LSTM(384, 128, num_layers=2, dropout=0.5, bidirectional=True)
+    (gru): GRU(384, 128, num_layers=2, dropout=0.5, bidirectional=True)
+    (graph_net_temporal): GraphNetwork(
+      (conv1): RGCNConv(256, 128, num_relations=3)
+      (conv2): GraphConv(128, 128)
+      (grufusion): LSTM(384, 384, num_layers=2, dropout=0.5, bidirectional=True)
+      (matchatt): MatchingAttention(
+        (transform): Linear(in_features=768, out_features=768, bias=True)
+      )
+      (linear): Linear(in_features=768, out_features=384, bias=True)
+    )
+    (graph_net_speaker): GraphNetwork(
+      (conv1): RGCNConv(256, 128, num_relations=1)
+      (conv2): GraphConv(128, 128)
+      (grufusion): LSTM(384, 384, num_layers=2, dropout=0.5, bidirectional=True)
+      (matchatt): MatchingAttention(
+        (transform): Linear(in_features=768, out_features=768, bias=True)
+      )
+      (linear): Linear(in_features=768, out_features=384, bias=True)
+    )
+    (smax_fc): Linear(in_features=384, out_features=1, bias=True)
+    (linear_rec): Linear(in_features=384, out_features=384, bias=True)
+  )
+)
+[Network gcnet] Total number of parameters : 15.617 M
+-----------------------------------------------
+[ Init ] Load parameters from pretrained encoder network
+MetricsTop Evaluation: {'Acc_2': 0.4655, 'F1_score': 0.3204, 'Acc_7': 0.3205, 'MAE': 1.0086}
+MetricsTop Evaluation: {'Acc_2': 0.4332, 'F1_score': 0.2831, 'Acc_7': 0.1584, 'MAE': 1.7029}
+MetricsTop Evaluation: {'Acc_2': 0.5834, 'F1_score': 0.4439, 'Acc_7': 0.2178, 'MAE': 1.3498}
+MetricsTop Evaluation: {'Acc_2': 0.7376, 'F1_score': 0.7267, 'Acc_7': 0.6578, 'MAE': 0.5442}
+MetricsTop Evaluation: {'Acc_2': 0.6508, 'F1_score': 0.6149, 'Acc_7': 0.2585, 'MAE': 1.2516}
+MetricsTop Evaluation: {'Acc_2': 0.5701, 'F1_score': 0.5467, 'Acc_7': 0.1952, 'MAE': 1.3225}
+MetricsTop Evaluation: /hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 3 / 60 acc 0.6409 uar 0.5786 f1 0.5630
+
+[[ 26563 120913]
+ [  5038 215328]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 3 acc 0.5163 uar 0.5726 f1 0.4434
+
+[[ 339559 1480399]
+ [  61130 1414890]]
+saving the model at the end of epoch 4, iters 16
+End of training epoch 4 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 4 / 60 acc 0.7044 uar 0.6613 f1 0.6775
+
+[[ 58853  88623]
+ [ 16855 203511]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 4 acc 0.6202 uar 0.6462 f1 0.6073
+
+[[ 786145 1033813]
+ [ 205966 1270054]]
+Cur epoch 5 loss cls_loss:0.8357
+saving the model at the end of epoch 5, iters 20
+End of training epoch 5 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 5 / 60 acc 0.7110 uar 0.6641 f1 0.6910
+
+[[ 65494  81982]
+ [ 25558 194808]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 5 acc 0.6331 uar 0.6531 f1 0.6252
+
+[[ 859549  960409]
+ [ 245065 1230955]]
+saving the model at the end of epoch 6, iters 24
+End of training epoch 6 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 6 / 60 acc 0.6693 uar 0.6136 f1 0.6136
+
+[[ 38243 109233]
+ [  7099 213267]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 6 acc 0.5645 uar 0.6165 f1 0.5159
+
+[[ 488427 1331531]
+ [  52131 1423889]]
+saving the model at the end of epoch 7, iters 28
+End of training epoch 7 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 7 / 60 acc 0.6872 uar 0.6419 f1 0.6552
+
+[[ 53353  94123]
+ [ 17175 203191]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 7 acc 0.6139 uar 0.6457 f1 0.5952
+
+[[ 725783 1094175]
+ [ 158532 1317488]]
+Cur epoch 8 loss cls_loss:0.8217
+saving the model at the end of epoch 8, iters 32
+End of training epoch 8 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 8 / 60 acc 0.6700 uar 0.6120 f1 0.6100
+
+[[ 36407 111069]
+ [  5038 215328]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 8 acc 0.5616 uar 0.6132 f1 0.5098
+
+[[ 470585 1349373]
+ [  47426 1428594]]
+saving the model at the end of epoch 9, iters 36
+End of training epoch 9 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 9 / 60 acc 0.7004 uar 0.6520 f1 0.6651
+
+[[ 52437  95039]
+ [ 11352 209014]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 9 acc 0.6137 uar 0.6501 f1 0.5899
+
+[[ 685304 1134654]
+ [ 112595 1363425]]
+Cur epoch 10 loss cls_loss:0.7729
+saving the model at the end of epoch 10, iters 40
+End of training epoch 10 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 10 / 60 acc 0.6918 uar 0.6402 f1 0.6500
+
+[[ 47621  99855]
+ [  9389 210977]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 10 acc 0.6006 uar 0.6389 f1 0.5730
+
+[[ 644140 1175818]
+ [ 112489 1363531]]
+saving the model at the end of epoch 11, iters 44
+End of training epoch 11 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 11 / 60 acc 0.6944 uar 0.6507 f1 0.6700
+
+[[ 59768  87708]
+ [ 22900 197466]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 11 acc 0.6272 uar 0.6566 f1 0.6126
+
+[[ 777922 1042036]
+ [ 168755 1307265]]
+saving the model at the end of epoch 12, iters 48
+End of training epoch 12 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 12 / 60 acc 0.7136 uar 0.6701 f1 0.6948
+
+[[ 66867  80609]
+ [ 24961 195405]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 12 acc 0.6339 uar 0.6564 f1 0.6243
+
+[[ 838291  981667]
+ [ 218138 1257882]]
+Cur epoch 13 loss cls_loss:0.8414
+saving the model at the end of epoch 13, iters 52
+End of training epoch 13 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 13 / 60 acc 0.7149 uar 0.6685 f1 0.6936
+
+[[ 64578  82898]
+ [ 22213 198153]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 13 acc 0.6333 uar 0.6545 f1 0.6237
+
+[[ 838971  980987]
+ [ 224337 1251683]]
+saving the model at the end of epoch 14, iters 56
+End of training epoch 14 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 14 / 60 acc 0.6700 uar 0.6490 f1 0.6688
+
+[[ 86788  60688]
+ [ 64025 156341]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 14 acc 0.6868 uar 0.6832 f1 0.6887
+
+[[1188152  631806]
+ [ 422703 1053317]]
+Cur epoch 15 loss cls_loss:0.6002
+saving the model at the end of epoch 15, iters 60
+End of training epoch 15 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 15 / 60 acc 0.7103 uar 0.6662 f1 0.6885
+
+[[ 63662  83814]
+ [ 21873 198493]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 15 acc 0.6311 uar 0.6581 f1 0.6182
+
+[[ 799869 1020089]
+ [ 181886 1294134]]
+saving the model at the end of epoch 16, iters 64
+End of training epoch 16 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 16 / 60 acc 0.6938 uar 0.6735 f1 0.6942
+
+[[ 96181  51295]
+ [ 67257 153109]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 16 acc 0.6773 uar 0.6670 f1 0.6790
+
+[[1230686  589272]
+ [ 505086  970934]]
+saving the model at the end of epoch 17, iters 68
+End of training epoch 17 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 17 / 60 acc 0.7162 uar 0.6832 f1 0.7100
+
+[[ 83119  64357]
+ [ 43461 176905]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 17 acc 0.6392 uar 0.6420 f1 0.6393
+
+[[1011161  808797]
+ [ 400797 1075223]]
+Cur epoch 18 loss cls_loss:0.8802
+saving the model at the end of epoch 18, iters 72
+End of training epoch 18 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 18 / 60 acc 0.7116 uar 0.6652 f1 0.6844
+
+[[ 59310  88166]
+ [ 15798 204568]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 18 acc 0.6318 uar 0.6598 f1 0.6176
+
+[[ 788211 1031747]
+ [ 167401 1308619]]
+saving the model at the end of epoch 19, iters 76
+End of training epoch 19 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 19 / 60 acc 0.7149 uar 0.6808 f1 0.7057
+
+[[ 78313  69163]
+ [ 37327 183039]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 19 acc 0.6476 uar 0.6603 f1 0.6446
+
+[[ 952167  867791]
+ [ 299091 1176929]]
+Cur epoch 20 loss cls_loss:0.5997
+saving the model at the end of epoch 20, iters 80
+End of training epoch 20 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 20 / 60 acc 0.7116 uar 0.6733 f1 0.7006
+
+[[ 75341  72135]
+ [ 36178 184188]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 20 acc 0.6544 uar 0.6665 f1 0.6522
+
+[[ 978234  841724]
+ [ 301915 1174105]]
+saving the model at the end of epoch 21, iters 84
+End of training epoch 21 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 21 / 60 acc 0.7394 uar 0.7011 f1 0.7267
+
+[[ 76486  70990]
+ [ 25645 194721]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 21 acc 0.6605 uar 0.6748 f1 0.6565
+
+[[ 952849  867109]
+ [ 256666 1219354]]
+saving the model at the end of epoch 22, iters 88
+End of training epoch 22 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 22 / 60 acc 0.7216 uar 0.6771 f1 0.7002
+
+[[ 65265  82211]
+ [ 19464 200902]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 22 acc 0.6352 uar 0.6585 f1 0.6248
+
+[[ 830745  989213]
+ [ 205793 1270227]]
+Cur epoch 23 loss cls_loss:0.8260
+saving the model at the end of epoch 23, iters 92
+End of training epoch 23 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 23 / 60 acc 0.7229 uar 0.6848 f1 0.7077
+
+[[ 71673  75803]
+ [ 25645 194721]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 23 acc 0.6592 uar 0.6777 f1 0.6535
+
+[[ 923354  896604]
+ [ 224320 1251700]]
+saving the model at the end of epoch 24, iters 96
+End of training epoch 24 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 24 / 60 acc 0.7222 uar 0.6830 f1 0.7038
+
+[[ 68239  79237]
+ [ 21297 199069]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 24 acc 0.6416 uar 0.6625 f1 0.6331
+
+[[ 862297  957661]
+ [ 219515 1256505]]
+Cur epoch 25 loss cls_loss:0.9505
+saving the model at the end of epoch 25, iters 100
+End of training epoch 25 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 25 / 60 acc 0.6858 uar 0.6309 f1 0.6368
+
+[[ 43051 104425]
+ [  6641 213725]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 25 acc 0.5782 uar 0.6211 f1 0.5425
+
+[[ 569378 1250580]
+ [ 104269 1371751]]
+saving the model at the end of epoch 26, iters 104
+End of training epoch 26 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 26 / 60 acc 0.7189 uar 0.6786 f1 0.7029
+
+[[ 70303  77173]
+ [ 26332 194034]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 26 acc 0.6387 uar 0.6594 f1 0.6307
+
+[[ 864357  955601]
+ [ 230495 1245525]]
+saving the model at the end of epoch 27, iters 108
+End of training epoch 27 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 27 / 60 acc 0.7235 uar 0.6858 f1 0.7134
+
+[[ 78089  69387]
+ [ 34808 185558]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 27 acc 0.6485 uar 0.6620 f1 0.6452
+
+[[ 947364  872594]
+ [ 290170 1185850]]
+Cur epoch 28 loss cls_loss:0.7579
+saving the model at the end of epoch 28, iters 112
+End of training epoch 28 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 28 / 60 acc 0.6997 uar 0.6783 f1 0.6994
+
+[[ 94119  53357]
+ [ 62059 158307]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 28 acc 0.6779 uar 0.6735 f1 0.6798
+
+[[1173742  646216]
+ [ 439724 1036296]]
+saving the model at the end of epoch 29, iters 116
+End of training epoch 29 / 60 	 Time Taken: 1 sec
+learning rate = 0.0002000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 29 / 60 acc 0.7388 uar 0.7055 f1 0.7270
+
+[[ 77630  69846]
+ [ 25417 194949]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 29 acc 0.6548 uar 0.6690 f1 0.6509
+
+[[ 946675  873283]
+ [ 269006 1207014]]
+Cur epoch 30 loss cls_loss:0.4798
+saving the model at the end of epoch 30, iters 120
+End of training epoch 30 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001935
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 30 / 60 acc 0.7242 uar 0.6833 f1 0.7020
+
+[[ 64804  82672]
+ [ 16029 204337]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 30 acc 0.6348 uar 0.6600 f1 0.6239
+
+[[ 825940  994018]
+ [ 197561 1278459]]
+saving the model at the end of epoch 31, iters 124
+End of training epoch 31 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001871
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 31 / 60 acc 0.7242 uar 0.6843 f1 0.7063
+
+[[ 68929  78547]
+ [ 21754 198612]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 31 acc 0.6400 uar 0.6589 f1 0.6321
+
+[[ 867790  952168]
+ [ 234607 1241413]]
+saving the model at the end of epoch 32, iters 128
+End of training epoch 32 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001806
+{'Acc_2': 0.6084, 'F1_score': 0.5547, 'Acc_7': 0.6181, 'MAE': 0.6977}
+MetricsTop Evaluation: {'Acc_2': 0.6409, 'F1_score': 0.563, 'Acc_7': 0.2343, 'MAE': 1.2764}
+MetricsTop Evaluation: {'Acc_2': 0.5163, 'F1_score': 0.4434, 'Acc_7': 0.202, 'MAE': 1.4053}
+MetricsTop Evaluation: {'Acc_2': 0.7652, 'F1_score': 0.751, 'Acc_7': 0.4598, 'MAE': 0.6548}
+MetricsTop Evaluation: {'Acc_2': 0.7044, 'F1_score': 0.6775, 'Acc_7': 0.2395, 'MAE': 1.1421}
+MetricsTop Evaluation: {'Acc_2': 0.6202, 'F1_score': 0.6073, 'Acc_7': 0.2354, 'MAE': 1.2414}
+MetricsTop Evaluation: {'Acc_2': 0.7766, 'F1_score': 0.765, 'Acc_7': 0.5751, 'MAE': 0.567}
+MetricsTop Evaluation: {'Acc_2': 0.711, 'F1_score': 0.691, 'Acc_7': 0.2588, 'MAE': 1.1312}
+MetricsTop Evaluation: {'Acc_2': 0.6331, 'F1_score': 0.6252, 'Acc_7': 0.2515, 'MAE': 1.2034}
+MetricsTop Evaluation: {'Acc_2': 0.6954, 'F1_score': 0.6681, 'Acc_7': 0.6398, 'MAE': 0.6314}
+MetricsTop Evaluation: {'Acc_2': 0.6693, 'F1_score': 0.6136, 'Acc_7': 0.243, 'MAE': 1.2279}
+MetricsTop Evaluation: {'Acc_2': 0.5645, 'F1_score': 0.5159, 'Acc_7': 0.2108, 'MAE': 1.3284}
+MetricsTop Evaluation: {'Acc_2': 0.74, 'F1_score': 0.7148, 'Acc_7': 0.6485, 'MAE': 0.5829}
+MetricsTop Evaluation: {'Acc_2': 0.6872, 'F1_score': 0.6552, 'Acc_7': 0.2536, 'MAE': 1.1737}
+MetricsTop Evaluation: {'Acc_2': 0.6139, 'F1_score': 0.5952, 'Acc_7': 0.2176, 'MAE': 1.2381}
+MetricsTop Evaluation: {'Acc_2': 0.6418, 'F1_score': 0.5665, 'Acc_7': 0.3363, 'MAE': 0.8709}
+MetricsTop Evaluation: {'Acc_2': 0.67, 'F1_score': 0.61, 'Acc_7': 0.2301, 'MAE': 1.2547}
+MetricsTop Evaluation: {'Acc_2': 0.5616, 'F1_score': 0.5098, 'Acc_7': 0.2067, 'MAE': 1.4215}
+MetricsTop Evaluation: {'Acc_2': 0.8448, 'F1_score': 0.8394, 'Acc_7': 0.7265, 'MAE': 0.4533}
+MetricsTop Evaluation: {'Acc_2': 0.7004, 'F1_score': 0.6651, 'Acc_7': 0.2449, 'MAE': 1.1511}
+MetricsTop Evaluation: {'Acc_2': 0.6137, 'F1_score': 0.5899, 'Acc_7': 0.2197, 'MAE': 1.2569}
+MetricsTop Evaluation: {'Acc_2': 0.7604, 'F1_score': 0.7392, 'Acc_7': 0.539, 'MAE': 0.6264}
+MetricsTop Evaluation: {'Acc_2': 0.6918, 'F1_score': 0.65, 'Acc_7': 0.2401, 'MAE': 1.1588}
+MetricsTop Evaluation: {'Acc_2': 0.6006, 'F1_score': 0.573, 'Acc_7': 0.2236, 'MAE': 1.308}
+MetricsTop Evaluation: {'Acc_2': 0.7644, 'F1_score': 0.7463, 'Acc_7': 0.7072, 'MAE': 0.5599}
+MetricsTop Evaluation: {'Acc_2': 0.6944, 'F1_score': 0.67, 'Acc_7': 0.2579, 'MAE': 1.1449}
+MetricsTop Evaluation: {'Acc_2': 0.6272, 'F1_score': 0.6126, 'Acc_7': 0.2424, 'MAE': 1.2074}
+MetricsTop Evaluation: {'Acc_2': 0.7409, 'F1_score': 0.7211, 'Acc_7': 0.7108, 'MAE': 0.5383}
+MetricsTop Evaluation: {'Acc_2': 0.7136, 'F1_score': 0.6948, 'Acc_7': 0.2741, 'MAE': 1.1584}
+MetricsTop Evaluation: {'Acc_2': 0.6339, 'F1_score': 0.6243, 'Acc_7': 0.2341, 'MAE': 1.1869}
+MetricsTop Evaluation: {'Acc_2': 0.762, 'F1_score': 0.7455, 'Acc_7': 0.49, 'MAE': 0.6802}
+MetricsTop Evaluation: {'Acc_2': 0.7149, 'F1_score': 0.6936, 'Acc_7': 0.2675, 'MAE': 1.1291}
+MetricsTop Evaluation: {'Acc_2': 0.6333, 'F1_score': 0.6237, 'Acc_7': 0.2456, 'MAE': 1.2089}
+MetricsTop Evaluation: {'Acc_2': 0.7392, 'F1_score': 0.7399, 'Acc_7': 0.6182, 'MAE': 0.6047}
+MetricsTop Evaluation: {'Acc_2': 0.67, 'F1_score': 0.6688, 'Acc_7': 0.2729, 'MAE': 1.2047}
+MetricsTop Evaluation: {'Acc_2': 0.6868, 'F1_score': 0.6887, 'Acc_7': 0.2482, 'MAE': 1.1455}
+MetricsTop Evaluation: {'Acc_2': 0.7725, 'F1_score': 0.7562, 'Acc_7': 0.7174, 'MAE': 0.5317}
+MetricsTop Evaluation: {'Acc_2': 0.7103, 'F1_score': 0.6885, 'Acc_7': 0.2573, 'MAE': 1.1268}
+MetricsTop Evaluation: {'Acc_2': 0.6311, 'F1_score': 0.6182, 'Acc_7': 0.2468, 'MAE': 1.1935}
+MetricsTop Evaluation: {'Acc_2': 0.7888, 'F1_score': 0.7891, 'Acc_7': 0.6498, 'MAE': 0.5243}
+MetricsTop Evaluation: {'Acc_2': 0.6938, 'F1_score': 0.6942, 'Acc_7': 0.2436, 'MAE': 1.2264}
+MetricsTop Evaluation: {'Acc_2': 0.6773, 'F1_score': 0.679, 'Acc_7': 0.2449, 'MAE': 1.151}
+MetricsTop Evaluation: {'Acc_2': 0.7319, 'F1_score': 0.7207, 'Acc_7': 0.6507, 'MAE': 0.5735}
+MetricsTop Evaluation: {'Acc_2': 0.7162, 'F1_score': 0.71, 'Acc_7': 0.2623, 'MAE': 1.1988}
+MetricsTop Evaluation: {'Acc_2': 0.6392, 'F1_score': 0.6393, 'Acc_7': 0.2474, 'MAE': 1.1686}
+MetricsTop Evaluation: {'Acc_2': 0.7555, 'F1_score': 0.7355, 'Acc_7': 0.5061, 'MAE': 0.6714}
+MetricsTop Evaluation: {'Acc_2': 0.7116, 'F1_score': 0.6844, 'Acc_7': 0.2687, 'MAE': 1.1221}
+MetricsTop Evaluation: {'Acc_2': 0.6318, 'F1_score': 0.6176, 'Acc_7': 0.2456, 'MAE': 1.2366}
+MetricsTop Evaluation: {'Acc_2': 0.7912, 'F1_score': 0.7846, 'Acc_7': 0.6777, 'MAE': 0.5253}
+MetricsTop Evaluation: {'Acc_2': 0.7149, 'F1_score': 0.7057, 'Acc_7': 0.2461, 'MAE': 1.2024}
+MetricsTop Evaluation: {'Acc_2': 0.6476, 'F1_score': 0.6446, 'Acc_7': 0.2255, 'MAE': 1.1936}
+MetricsTop Evaluation: {'Acc_2': 0.844, 'F1_score': 0.8426, 'Acc_7': 0.6671, 'MAE': 0.5372}
+MetricsTop Evaluation: {'Acc_2': 0.7116, 'F1_score': 0.7006, 'Acc_7': 0.2698, 'MAE': 1.1647}
+MetricsTop Evaluation: {'Acc_2': 0.6544, 'F1_score': 0.6522, 'Acc_7': 0.2553, 'MAE': 1.1471}
+MetricsTop Evaluation: {'Acc_2': 0.7539, 'F1_score': 0.7401, 'Acc_7': 0.6675, 'MAE': 0.5591}
+MetricsTop Evaluation: {'Acc_2': 0.7394, 'F1_score': 0.7267, 'Acc_7': 0.2747, 'MAE': 1.109}
+MetricsTop Evaluation: {'Acc_2': 0.6605, 'F1_score': 0.6565, 'Acc_7': 0.2538, 'MAE': 1.1487}
+MetricsTop Evaluation: {'Acc_2': 0.7807, 'F1_score': 0.7681, 'Acc_7': 0.711, 'MAE': 0.5382}
+MetricsTop Evaluation: {'Acc_2': 0.7216, 'F1_score': 0.7002, 'Acc_7': 0.2573, 'MAE': 1.1193}
+MetricsTop Evaluation: {'Acc_2': 0.6352, 'F1_score': 0.6248, 'Acc_7': 0.2468, 'MAE': 1.1831}
+MetricsTop Evaluation: {'Acc_2': 0.8562, 'F1_score': 0.8535, 'Acc_7': 0.7119, 'MAE': 0.4578}
+MetricsTop Evaluation: {'Acc_2': 0.7229, 'F1_score': 0.7077, 'Acc_7': 0.2641, 'MAE': 1.1359}
+MetricsTop Evaluation: {'Acc_2': 0.6592, 'F1_score': 0.6535, 'Acc_7': 0.2357, 'MAE': 1.1798}
+MetricsTop Evaluation: {'Acc_2': 0.7742, 'F1_score': 0.7598, 'Acc_7': 0.6346, 'MAE': 0.5976}
+MetricsTop Evaluation: {'Acc_2': 0.7222, 'F1_score': 0.7038, 'Acc_7': 0.2897, 'MAE': 1.1071}
+MetricsTop Evaluation: {'Acc_2': 0.6416, 'F1_score': 0.6331, 'Acc_7': 0.2626, 'MAE': 1.1806}
+MetricsTop Evaluation: {'Acc_2': 0.7547, 'F1_score': 0.7311, 'Acc_7': 0.2434, 'MAE': 0.8018}
+MetricsTop Evaluation: {'Acc_2': 0.6858, 'F1_score': 0.6368, 'Acc_7': 0.2557, 'MAE': 1.166}
+MetricsTop Evaluation: {'Acc_2': 0.5782, 'F1_score': 0.5425, 'Acc_7': 0.2182, 'MAE': 1.3868}
+MetricsTop Evaluation: {'Acc_2': 0.8619, 'F1_score': 0.8593, 'Acc_7': 0.6748, 'MAE': 0.5556}
+MetricsTop Evaluation: {'Acc_2': 0.7189, 'F1_score': 0.7029, 'Acc_7': 0.2653, 'MAE': 1.1552}
+MetricsTop Evaluation: {'Acc_2': 0.6387, 'F1_score': 0.6307, 'Acc_7': 0.2241, 'MAE': 1.2383}
+MetricsTop Evaluation: {'Acc_2': 0.7929, 'F1_score': 0.7867, 'Acc_7': 0.6816, 'MAE': 0.5663}
+MetricsTop Evaluation: {'Acc_2': 0.7235, 'F1_score': 0.7134, 'Acc_7': 0.2536, 'MAE': 1.1683}
+MetricsTop Evaluation: {'Acc_2': 0.6485, 'F1_score': 0.6452, 'Acc_7': 0.2389, 'MAE': 1.1845}
+MetricsTop Evaluation: {'Acc_2': 0.8197, 'F1_score': 0.8196, 'Acc_7': 0.7099, 'MAE': 0.4642}
+MetricsTop Evaluation: {'Acc_2': 0.6997, 'F1_score': 0.6994, 'Acc_7': 0.2504, 'MAE': 1.2208}
+MetricsTop Evaluation: {'Acc_2': 0.6779, 'F1_score': 0.6798, 'Acc_7': 0.2334, 'MAE': 1.1736}
+MetricsTop Evaluation: {'Acc_2': 0.827, 'F1_score': 0.822, 'Acc_7': 0.6782, 'MAE': 0.5086}
+MetricsTop Evaluation: {'Acc_2': 0.7388, 'F1_score': 0.727, 'Acc_7': 0.2691, 'MAE': 1.1173}
+MetricsTop Evaluation: {'Acc_2': 0.6548, 'F1_score': 0.6509, 'Acc_7': 0.2624, 'MAE': 1.1567}
+MetricsTop Evaluation: {'Acc_2': 0.8286, 'F1_score': 0.8222, 'Acc_7': 0.6705, 'MAE': 0.5556}
+MetricsTop Evaluation: {'Acc_2': 0.7242, 'F1_score': 0.702, 'Acc_7': 0.2603, 'MAE': 1.1216}
+MetricsTop Evaluation: {'Acc_2': 0.6348, 'F1_score': 0.6239, 'Acc_7': 0.2405, 'MAE': 1.2032}
+MetricsTop Evaluation: {'Acc_2': 0.8132, 'F1_score': 0.8058, 'Acc_7': 0.605, 'MAE': 0.567}
+MetricsTop Evaluation: {'Acc_2': 0.7242, 'F1_score': 0.7063, 'Acc_7': 0.2626, 'MAE': 1.1323}
+MetricsTop Evaluation: {'Acc_2': 0.64, 'F1_score': 0.6321, 'Acc_7': 0.2465, 'MAE': 1.1951}
+MetricsTop Evaluation: {'Acc_2': 0.7985, 'F1_score': 0.7897, 'Acc_7': 0.7138, 'MAE': 0.578}
+MetricsTop Evaluation: /hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 32 / 60 acc 0.7235 uar 0.6845 f1 0.7093
+
+[[ 72821  74655]
+ [ 27479 192887]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 32 acc 0.6446 uar 0.6624 f1 0.6389
+
+[[ 904834  915124]
+ [ 254506 1221514]]
+Cur epoch 33 loss cls_loss:0.7055
+saving the model at the end of epoch 33, iters 132
+End of training epoch 33 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001742
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 33 / 60 acc 0.7268 uar 0.6882 f1 0.7114
+
+[[ 71901  75575]
+ [ 24503 195863]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 33 acc 0.6431 uar 0.6632 f1 0.6359
+
+[[ 881508  938450]
+ [ 233238 1242782]]
+saving the model at the end of epoch 34, iters 136
+End of training epoch 34 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001677
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 34 / 60 acc 0.7361 uar 0.6972 f1 0.7220
+
+[[ 74423  73053]
+ [ 24274 196092]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 34 acc 0.6500 uar 0.6667 f1 0.6442
+
+[[ 909633  910325]
+ [ 245586 1230434]]
+Cur epoch 35 loss cls_loss:0.8688
+saving the model at the end of epoch 35, iters 140
+End of training epoch 35 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001613
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 35 / 60 acc 0.7130 uar 0.6681 f1 0.6853
+
+[[ 59082  88394]
+ [ 14198 206168]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 35 acc 0.6222 uar 0.6535 f1 0.6070
+
+[[ 766944 1053014]
+ [ 168752 1307268]]
+saving the model at the end of epoch 36, iters 144
+End of training epoch 36 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001548
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 36 / 60 acc 0.7242 uar 0.6843 f1 0.7085
+
+[[ 71217  76259]
+ [ 25184 195182]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 36 acc 0.6431 uar 0.6638 f1 0.6360
+
+[[ 882882  937076]
+ [ 232552 1243468]]
+saving the model at the end of epoch 37, iters 148
+End of training epoch 37 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001484
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 37 / 60 acc 0.7308 uar 0.6918 f1 0.7146
+
+[[ 71445  76031]
+ [ 22213 198153]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 37 acc 0.6400 uar 0.6622 f1 0.6324
+
+[[ 871219  948739]
+ [ 227752 1248268]]
+Cur epoch 38 loss cls_loss:0.7638
+saving the model at the end of epoch 38, iters 152
+End of training epoch 38 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001419
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 38 / 60 acc 0.7229 uar 0.6859 f1 0.7073
+
+[[ 71219  76257]
+ [ 24500 195866]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 38 acc 0.6461 uar 0.6678 f1 0.6389
+
+[[ 884936  935022]
+ [ 222256 1253764]]
+saving the model at the end of epoch 39, iters 156
+End of training epoch 39 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001355
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 39 / 60 acc 0.7189 uar 0.6787 f1 0.6963
+
+[[ 63888  83588]
+ [ 16717 203649]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 39 acc 0.6352 uar 0.6622 f1 0.6239
+
+[[ 821136  998822]
+ [ 187269 1288751]]
+Cur epoch 40 loss cls_loss:0.8335
+saving the model at the end of epoch 40, iters 160
+End of training epoch 40 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001290
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 40 / 60 acc 0.7242 uar 0.6846 f1 0.7042
+
+[[ 66865  80611]
+ [ 18548 201818]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 40 acc 0.6372 uar 0.6622 f1 0.6275
+
+[[ 842401  977557]
+ [ 204427 1271593]]
+saving the model at the end of epoch 41, iters 164
+End of training epoch 41 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001226
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 41 / 60 acc 0.7421 uar 0.7063 f1 0.7302
+
+[[ 77858  69618]
+ [ 25418 194948]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 41 acc 0.6557 uar 0.6719 f1 0.6508
+
+[[ 930900  889058]
+ [ 247640 1228380]]
+saving the model at the end of epoch 42, iters 168
+End of training epoch 42 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001161
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 42 / 60 acc 0.7255 uar 0.6864 f1 0.7061
+
+[[ 67553  79923]
+ [ 18778 201588]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 42 acc 0.6381 uar 0.6626 f1 0.6281
+
+[[ 840349  979609]
+ [ 201673 1274347]]
+Cur epoch 43 loss cls_loss:0.6254
+saving the model at the end of epoch 43, iters 172
+End of training epoch 43 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001097
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 43 / 60 acc 0.7196 uar 0.6790 f1 0.6961
+
+[[ 63204  84272]
+ [ 15572 204794]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 43 acc 0.6298 uar 0.6602 f1 0.6153
+
+[[ 782034 1037924]
+ [ 161210 1314810]]
+saving the model at the end of epoch 44, iters 176
+End of training epoch 44 / 60 	 Time Taken: 1 sec
+learning rate = 0.0001032
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 44 / 60 acc 0.7183 uar 0.6782 f1 0.6952
+
+[[ 63430  84046]
+ [ 16252 204114]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 44 acc 0.6270 uar 0.6575 f1 0.6115
+
+[[ 769688 1050270]
+ [ 159150 1316870]]
+Cur epoch 45 loss cls_loss:0.7703
+saving the model at the end of epoch 45, iters 180
+End of training epoch 45 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000968
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 45 / 60 acc 0.7282 uar 0.6903 f1 0.7092
+
+[[ 68237  79239]
+ [ 18088 202278]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 45 acc 0.6387 uar 0.6626 f1 0.6289
+
+[[ 843093  976865]
+ [ 203737 1272283]]
+saving the model at the end of epoch 46, iters 184
+End of training epoch 46 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000903
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 46 / 60 acc 0.7288 uar 0.6908 f1 0.7093
+
+[[ 67781  79695]
+ [ 17172 203194]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 46 acc 0.6400 uar 0.6632 f1 0.6303
+
+[[ 845141  974817]
+ [ 203739 1272281]]
+saving the model at the end of epoch 47, iters 188
+End of training epoch 47 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000839
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 47 / 60 acc 0.7374 uar 0.6996 f1 0.7202
+
+[[ 70986  76490]
+ [ 18088 202278]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 47 acc 0.6405 uar 0.6649 f1 0.6311
+
+[[ 850639  969319]
+ [ 203052 1272968]]
+Cur epoch 48 loss cls_loss:0.7567
+saving the model at the end of epoch 48, iters 192
+End of training epoch 48 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000774
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 48 / 60 acc 0.7401 uar 0.7051 f1 0.7248
+
+[[ 73509  73967]
+ [ 19465 200901]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 48 acc 0.6485 uar 0.6706 f1 0.6411
+
+[[ 884929  935029]
+ [ 214025 1261995]]
+saving the model at the end of epoch 49, iters 196
+End of training epoch 49 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000710
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 49 / 60 acc 0.7361 uar 0.6989 f1 0.7183
+
+[[ 70301  77175]
+ [ 17404 202962]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 49 acc 0.6383 uar 0.6637 f1 0.6281
+
+[[ 837601  982357]
+ [ 196193 1279827]]
+Cur epoch 50 loss cls_loss:0.7072
+saving the model at the end of epoch 50, iters 200
+End of training epoch 50 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000645
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 50 / 60 acc 0.7328 uar 0.6937 f1 0.7131
+
+[[ 68010  79466]
+ [ 16259 204107]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 50 acc 0.6333 uar 0.6599 f1 0.6218
+
+[[ 817024 1002934]
+ [ 190701 1285319]]
+saving the model at the end of epoch 51, iters 204
+End of training epoch 51 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000581
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 51 / 60 acc 0.7454 uar 0.7114 f1 0.7364
+
+[[ 82432  65044]
+ [ 29996 190370]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 51 acc 0.6655 uar 0.6779 f1 0.6627
+
+[[ 980974  838984]
+ [ 270281 1205739]]
+saving the model at the end of epoch 52, iters 208
+End of training epoch 52 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000516
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 52 / 60 acc 0.7388 uar 0.7022 f1 0.7230
+
+[[ 72822  74654]
+ [ 19694 200672]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 52 acc 0.6429 uar 0.6650 f1 0.6346
+
+[[ 867102  952856]
+ [ 216086 1259934]]
+Cur epoch 53 loss cls_loss:0.9107
+saving the model at the end of epoch 53, iters 212
+End of training epoch 53 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000452
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 53 / 60 acc 0.7348 uar 0.6968 f1 0.7188
+
+[[ 72135  75341]
+ [ 21068 199298]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 53 acc 0.6470 uar 0.6682 f1 0.6395
+
+[[ 882190  937768]
+ [ 218830 1257190]]
+saving the model at the end of epoch 54, iters 216
+End of training epoch 54 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000387
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 54 / 60 acc 0.7341 uar 0.6963 f1 0.7174
+
+[[ 71219  76257]
+ [ 19920 200446]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 54 acc 0.6431 uar 0.6653 f1 0.6347
+
+[[ 865730  954228]
+ [ 214025 1261995]]
+Cur epoch 55 loss cls_loss:1.0135
+saving the model at the end of epoch 55, iters 220
+End of training epoch 55 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000323
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 55 / 60 acc 0.7341 uar 0.6947 f1 0.7152
+
+[[ 68928  78548]
+ [ 17173 203193]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 55 acc 0.6361 uar 0.6612 f1 0.6260
+
+[[ 836228  983730]
+ [ 202357 1273663]]
+saving the model at the end of epoch 56, iters 224
+End of training epoch 56 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000258
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 56 / 60 acc 0.7374 uar 0.6988 f1 0.7224
+
+[[ 73508  73968]
+ [ 22213 198153]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 56 acc 0.6468 uar 0.6661 f1 0.6402
+
+[[ 894542  925416]
+ [ 235286 1240734]]
+saving the model at the end of epoch 57, iters 228
+End of training epoch 57 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000194
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 57 / 60 acc 0.7381 uar 0.7001 f1 0.7220
+
+[[ 72364  75112]
+ [ 19920 200446]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 57 acc 0.6457 uar 0.6677 f1 0.6379
+
+[[ 876013  943945]
+ [ 215398 1260622]]
+Cur epoch 58 loss cls_loss:0.8127
+saving the model at the end of epoch 58, iters 232
+End of training epoch 58 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000129
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 58 / 60 acc 0.7401 uar 0.7025 f1 0.7256
+
+[[ 74424  73052]
+ [ 21981 198385]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 58 acc 0.6503 uar 0.6702 f1 0.6439
+
+[[ 902077  917881]
+ [ 229121 1246899]]
+saving the model at the end of epoch 59, iters 236
+End of training epoch 59 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000065
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 59 / 60 acc 0.7394 uar 0.7019 f1 0.7258
+
+[[ 75340  72136]
+ [ 23584 196782]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 59 acc 0.6518 uar 0.6703 f1 0.6460
+
+[[ 911691  908267]
+ [ 236663 1239357]]
+Cur epoch 60 loss cls_loss:0.7564
+saving the model at the end of epoch 60, iters 240
+End of training epoch 60 / 60 	 Time Taken: 1 sec
+learning rate = 0.0000000
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Val result of epoch 60 / 60 acc 0.7394 uar 0.7019 f1 0.7254
+
+[[ 74882  72594]
+ [ 22898 197468]]
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result of epoch 60 acc 0.6513 uar 0.6702 f1 0.6454
+
+[[ 909623  910335]
+ [ 235290 1240730]]
+Best eval epoch 14 found with uar 0.683233
+Loading best model found on val set: epoch-14
+{'Acc_2': 0.7235, 'F1_score': 0.7093, 'Acc_7': 0.2455, 'MAE': 1.1586}
+MetricsTop Evaluation: {'Acc_2': 0.6446, 'F1_score': 0.6389, 'Acc_7': 0.2384, 'MAE': 1.1972}
+MetricsTop Evaluation: {'Acc_2': 0.7912, 'F1_score': 0.7802, 'Acc_7': 0.5505, 'MAE': 0.5991}
+MetricsTop Evaluation: {'Acc_2': 0.7268, 'F1_score': 0.7114, 'Acc_7': 0.2762, 'MAE': 1.1138}
+MetricsTop Evaluation: {'Acc_2': 0.6431, 'F1_score': 0.6359, 'Acc_7': 0.2527, 'MAE': 1.1952}
+MetricsTop Evaluation: {'Acc_2': 0.8148, 'F1_score': 0.809, 'Acc_7': 0.7257, 'MAE': 0.5435}
+MetricsTop Evaluation: {'Acc_2': 0.7361, 'F1_score': 0.722, 'Acc_7': 0.2623, 'MAE': 1.1243}
+MetricsTop Evaluation: {'Acc_2': 0.65, 'F1_score': 0.6442, 'Acc_7': 0.2547, 'MAE': 1.1714}
+MetricsTop Evaluation: {'Acc_2': 0.7571, 'F1_score': 0.7367, 'Acc_7': 0.6467, 'MAE': 0.6226}
+MetricsTop Evaluation: {'Acc_2': 0.713, 'F1_score': 0.6853, 'Acc_7': 0.2797, 'MAE': 1.1208}
+MetricsTop Evaluation: {'Acc_2': 0.6222, 'F1_score': 0.607, 'Acc_7': 0.232, 'MAE': 1.2303}
+MetricsTop Evaluation: {'Acc_2': 0.8002, 'F1_score': 0.7909, 'Acc_7': 0.6927, 'MAE': 0.5542}
+MetricsTop Evaluation: {'Acc_2': 0.7242, 'F1_score': 0.7085, 'Acc_7': 0.2554, 'MAE': 1.1431}
+MetricsTop Evaluation: {'Acc_2': 0.6431, 'F1_score': 0.636, 'Acc_7': 0.2493, 'MAE': 1.1744}
+MetricsTop Evaluation: {'Acc_2': 0.8002, 'F1_score': 0.7917, 'Acc_7': 0.7493, 'MAE': 0.529}
+MetricsTop Evaluation: {'Acc_2': 0.7308, 'F1_score': 0.7146, 'Acc_7': 0.2673, 'MAE': 1.1299}
+MetricsTop Evaluation: {'Acc_2': 0.64, 'F1_score': 0.6324, 'Acc_7': 0.2491, 'MAE': 1.1758}
+MetricsTop Evaluation: {'Acc_2': 0.8221, 'F1_score': 0.8156, 'Acc_7': 0.6941, 'MAE': 0.5724}
+MetricsTop Evaluation: {'Acc_2': 0.7229, 'F1_score': 0.7073, 'Acc_7': 0.2361, 'MAE': 1.1721}
+MetricsTop Evaluation: {'Acc_2': 0.6461, 'F1_score': 0.6389, 'Acc_7': 0.2228, 'MAE': 1.2133}
+MetricsTop Evaluation: {'Acc_2': 0.7912, 'F1_score': 0.779, 'Acc_7': 0.6437, 'MAE': 0.5635}
+MetricsTop Evaluation: {'Acc_2': 0.7189, 'F1_score': 0.6963, 'Acc_7': 0.2729, 'MAE': 1.1191}
+MetricsTop Evaluation: {'Acc_2': 0.6352, 'F1_score': 0.6239, 'Acc_7': 0.2368, 'MAE': 1.2137}
+MetricsTop Evaluation: {'Acc_2': 0.792, 'F1_score': 0.7801, 'Acc_7': 0.6202, 'MAE': 0.5911}
+MetricsTop Evaluation: {'Acc_2': 0.7242, 'F1_score': 0.7042, 'Acc_7': 0.2759, 'MAE': 1.1039}
+MetricsTop Evaluation: {'Acc_2': 0.6372, 'F1_score': 0.6275, 'Acc_7': 0.2534, 'MAE': 1.1861}
+MetricsTop Evaluation: {'Acc_2': 0.7742, 'F1_score': 0.7626, 'Acc_7': 0.6678, 'MAE': 0.5795}
+MetricsTop Evaluation: {'Acc_2': 0.7421, 'F1_score': 0.7302, 'Acc_7': 0.266, 'MAE': 1.1291}
+MetricsTop Evaluation: {'Acc_2': 0.6557, 'F1_score': 0.6508, 'Acc_7': 0.2364, 'MAE': 1.1842}
+MetricsTop Evaluation: {'Acc_2': 0.7855, 'F1_score': 0.7721, 'Acc_7': 0.5151, 'MAE': 0.6129}
+MetricsTop Evaluation: {'Acc_2': 0.7255, 'F1_score': 0.7061, 'Acc_7': 0.2724, 'MAE': 1.1116}
+MetricsTop Evaluation: {'Acc_2': 0.6381, 'F1_score': 0.6281, 'Acc_7': 0.2431, 'MAE': 1.1988}
+MetricsTop Evaluation: {'Acc_2': 0.7514, 'F1_score': 0.7293, 'Acc_7': 0.2733, 'MAE': 0.7193}
+MetricsTop Evaluation: {'Acc_2': 0.7196, 'F1_score': 0.6961, 'Acc_7': 0.2738, 'MAE': 1.1163}
+MetricsTop Evaluation: {'Acc_2': 0.6298, 'F1_score': 0.6153, 'Acc_7': 0.2405, 'MAE': 1.2468}
+MetricsTop Evaluation: {'Acc_2': 0.8172, 'F1_score': 0.8075, 'Acc_7': 0.4173, 'MAE': 0.6071}
+MetricsTop Evaluation: {'Acc_2': 0.7183, 'F1_score': 0.6952, 'Acc_7': 0.273, 'MAE': 1.1175}
+MetricsTop Evaluation: {'Acc_2': 0.627, 'F1_score': 0.6115, 'Acc_7': 0.2329, 'MAE': 1.2389}
+MetricsTop Evaluation: {'Acc_2': 0.6937, 'F1_score': 0.6529, 'Acc_7': 0.3344, 'MAE': 0.7203}
+MetricsTop Evaluation: {'Acc_2': 0.7282, 'F1_score': 0.7092, 'Acc_7': 0.2667, 'MAE': 1.1108}
+MetricsTop Evaluation: {'Acc_2': 0.6387, 'F1_score': 0.6289, 'Acc_7': 0.2488, 'MAE': 1.1984}
+MetricsTop Evaluation: {'Acc_2': 0.8432, 'F1_score': 0.8374, 'Acc_7': 0.5911, 'MAE': 0.5457}
+MetricsTop Evaluation: {'Acc_2': 0.7288, 'F1_score': 0.7093, 'Acc_7': 0.2563, 'MAE': 1.1198}
+MetricsTop Evaluation: {'Acc_2': 0.64, 'F1_score': 0.6303, 'Acc_7': 0.2331, 'MAE': 1.2062}
+MetricsTop Evaluation: {'Acc_2': 0.8034, 'F1_score': 0.7935, 'Acc_7': 0.6902, 'MAE': 0.5942}
+MetricsTop Evaluation: {'Acc_2': 0.7374, 'F1_score': 0.7202, 'Acc_7': 0.2542, 'MAE': 1.1135}
+MetricsTop Evaluation: {'Acc_2': 0.6405, 'F1_score': 0.6311, 'Acc_7': 0.2378, 'MAE': 1.1991}
+MetricsTop Evaluation: {'Acc_2': 0.8018, 'F1_score': 0.793, 'Acc_7': 0.6133, 'MAE': 0.6113}
+MetricsTop Evaluation: {'Acc_2': 0.7401, 'F1_score': 0.7248, 'Acc_7': 0.2559, 'MAE': 1.117}
+MetricsTop Evaluation: {'Acc_2': 0.6485, 'F1_score': 0.6411, 'Acc_7': 0.2373, 'MAE': 1.1901}
+MetricsTop Evaluation: {'Acc_2': 0.7912, 'F1_score': 0.7778, 'Acc_7': 0.4754, 'MAE': 0.6073}
+MetricsTop Evaluation: {'Acc_2': 0.7361, 'F1_score': 0.7183, 'Acc_7': 0.2587, 'MAE': 1.1033}
+MetricsTop Evaluation: {'Acc_2': 0.6383, 'F1_score': 0.6281, 'Acc_7': 0.2439, 'MAE': 1.1961}
+MetricsTop Evaluation: {'Acc_2': 0.8018, 'F1_score': 0.7916, 'Acc_7': 0.5949, 'MAE': 0.6017}
+MetricsTop Evaluation: {'Acc_2': 0.7328, 'F1_score': 0.7131, 'Acc_7': 0.2576, 'MAE': 1.1088}
+MetricsTop Evaluation: {'Acc_2': 0.6333, 'F1_score': 0.6218, 'Acc_7': 0.2359, 'MAE': 1.2076}
+MetricsTop Evaluation: {'Acc_2': 0.8668, 'F1_score': 0.8654, 'Acc_7': 0.768, 'MAE': 0.4612}
+MetricsTop Evaluation: {'Acc_2': 0.7454, 'F1_score': 0.7364, 'Acc_7': 0.2685, 'MAE': 1.1348}
+MetricsTop Evaluation: {'Acc_2': 0.6655, 'F1_score': 0.6627, 'Acc_7': 0.2355, 'MAE': 1.1685}
+MetricsTop Evaluation: {'Acc_2': 0.8156, 'F1_score': 0.8078, 'Acc_7': 0.59, 'MAE': 0.5812}
+MetricsTop Evaluation: {'Acc_2': 0.7388, 'F1_score': 0.723, 'Acc_7': 0.2671, 'MAE': 1.1128}
+MetricsTop Evaluation: {'Acc_2': 0.6429, 'F1_score': 0.6346, 'Acc_7': 0.2386, 'MAE': 1.1924}
+MetricsTop Evaluation: {'Acc_2': 0.8221, 'F1_score': 0.8154, 'Acc_7': 0.449, 'MAE': 0.5929}
+MetricsTop Evaluation: {'Acc_2': 0.7348, 'F1_score': 0.7188, 'Acc_7': 0.2574, 'MAE': 1.1148}
+MetricsTop Evaluation: {'Acc_2': 0.647, 'F1_score': 0.6395, 'Acc_7': 0.2394, 'MAE': 1.1904}
+MetricsTop Evaluation: {'Acc_2': 0.7953, 'F1_score': 0.7846, 'Acc_7': 0.4331, 'MAE': 0.6302}
+MetricsTop Evaluation: {'Acc_2': 0.7341, 'F1_score': 0.7174, 'Acc_7': 0.2609, 'MAE': 1.1136}
+MetricsTop Evaluation: {'Acc_2': 0.6431, 'F1_score': 0.6347, 'Acc_7': 0.2358, 'MAE': 1.2004}
+MetricsTop Evaluation: {'Acc_2': 0.8367, 'F1_score': 0.8302, 'Acc_7': 0.4457, 'MAE': 0.5922}
+MetricsTop Evaluation: {'Acc_2': 0.7341, 'F1_score': 0.7152, 'Acc_7': 0.2719, 'MAE': 1.1077}
+MetricsTop Evaluation: {'Acc_2': 0.6361, 'F1_score': 0.626, 'Acc_7': 0.2435, 'MAE': 1.2112}
+MetricsTop Evaluation: {'Acc_2': 0.7994, 'F1_score': 0.7907, 'Acc_7': 0.4031, 'MAE': 0.6342}
+MetricsTop Evaluation: {'Acc_2': 0.7374, 'F1_score': 0.7224, 'Acc_7': 0.262, 'MAE': 1.1121}
+MetricsTop Evaluation: {'Acc_2': 0.6468, 'F1_score': 0.6402, 'Acc_7': 0.245, 'MAE': 1.1879}
+MetricsTop Evaluation: {'Acc_2': 0.8083, 'F1_score': 0.7997, 'Acc_7': 0.3838, 'MAE': 0.6207}
+MetricsTop Evaluation: {'Acc_2': 0.7381, 'F1_score': 0.722, 'Acc_7': 0.2614, 'MAE': 1.1114}
+MetricsTop Evaluation: {'Acc_2': 0.6457, 'F1_score': 0.6379, 'Acc_7': 0.2417, 'MAE': 1.1983}
+MetricsTop Evaluation: {'Acc_2': 0.7864, 'F1_score': 0.7742, 'Acc_7': 0.4375, 'MAE': 0.6626}
+MetricsTop Evaluation: {'Acc_2': 0.7401, 'F1_score': 0.7256, 'Acc_7': 0.2606, 'MAE': 1.1152}
+MetricsTop Evaluation: {'Acc_2': 0.6503, 'F1_score': 0.6439, 'Acc_7': 0.2405, 'MAE': 1.1908}
+MetricsTop Evaluation: {'Acc_2': 0.8538, 'F1_score': 0.8503, 'Acc_7': 0.5147, 'MAE': 0.5492}
+MetricsTop Evaluation: {'Acc_2': 0.7394, 'F1_score': 0.7258, 'Acc_7': 0.2587, 'MAE': 1.117}
+MetricsTop Evaluation: {'Acc_2': 0.6518, 'F1_score': 0.646, 'Acc_7': 0.2428, 'MAE': 1.1855}
+MetricsTop Evaluation: {'Acc_2': 0.84, 'F1_score': 0.836, 'Acc_7': 0.4696, 'MAE': 0.5741}
+MetricsTop Evaluation: {'Acc_2': 0.7394, 'F1_score': 0.7254, 'Acc_7': 0.258, 'MAE': 1.1147}
+MetricsTop Evaluation: {'Acc_2': 0.6513, 'F1_score': 0.6454, 'Acc_7': 0.243, 'MAE': 1.1871}
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_A.pth
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_V.pth
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_L.pth
+/hdata/chae/MMIN-GCNet/models/base_model.py:190: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(load_path, map_location=self.device)
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+/hdata/chae/MMIN-GCNet/data/multimodal_miss_dataset.py:242: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  missing_index = torch.tensor(self.missing_index[miss_idx]).long()
+Tst result acc 0.6868 uar 0.6832 f1 0.6887
+
+[[1188152  631806]
+ [ 422703 1053317]]
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_C.pth
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_AE.pth
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_AE_cycle.pth
+loading the model from ./checkpoints/mmin_gcnet_run98/1/14_net_gcnet.pth
+MetricsTop Evaluation: {'Acc_2': 0.67, 'F1_score': 0.6688, 'Acc_7': 0.2729, 'MAE': 1.2047}
+MetricsTop Evaluation: {'Acc_2': 0.6868, 'F1_score': 0.6887, 'Acc_7': 0.2482, 'MAE': 1.1455}
